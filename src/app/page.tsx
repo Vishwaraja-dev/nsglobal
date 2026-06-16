@@ -33,8 +33,6 @@ export default function Home() {
           </div>
 
           <div className="flex items-center gap-4">
-            <Button variant="ghost" className="hidden md:flex font-bold text-[#1a2b3c]">Login</Button>
-            <Button className="bg-primary hover:bg-primary/90 font-bold px-6 shadow-md shadow-primary/10">Sign Up</Button>
             <Button variant="ghost" size="icon" className="lg:hidden">
               <Menu />
             </Button>
