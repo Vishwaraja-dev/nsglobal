@@ -1,0 +1,11 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Abstract corporate training visual",
+      "imageUrl": "https://picsum.photos/seed/nsglobal1/1200/800",
+      "imageHint": "corporate training"
+    }
+  ]
+}
