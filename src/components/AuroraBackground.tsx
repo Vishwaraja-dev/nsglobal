@@ -1,27 +1,12 @@
-
 "use client";
 
 import React from 'react';
 
 export function AuroraBackground() {
   return (
-    <div className="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
-      <div 
-        className="aurora-blob bg-[#C026D3] w-[600px] h-[600px] top-[-10%] left-[-10%] animate-aurora-slow" 
-        style={{ animationDelay: '0s' }}
-      />
-      <div 
-        className="aurora-blob bg-[#3B82F6] w-[700px] h-[700px] bottom-[-20%] right-[-10%] animate-aurora-slow" 
-        style={{ animationDelay: '-5s' }}
-      />
-      <div 
-        className="aurora-blob bg-[#06B6D4] w-[500px] h-[500px] top-[20%] right-[10%] animate-aurora-slow" 
-        style={{ animationDelay: '-10s' }}
-      />
-      <div 
-        className="aurora-blob bg-[#2A1B6E] w-[800px] h-[800px] bottom-[10%] left-[5%] animate-aurora-slow" 
-        style={{ animationDelay: '-15s' }}
-      />
+    <div className="fixed inset-0 z-[-1] overflow-hidden pointer-events-none bg-[#f8fafc]">
+      <div className="absolute top-0 right-0 w-[50%] h-[50%] bg-primary/5 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/4" />
+      <div className="absolute bottom-0 left-0 w-[40%] h-[40%] bg-primary/3 rounded-full blur-[100px] translate-y-1/4 -translate-x-1/4" />
     </div>
   );
 }
