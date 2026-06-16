@@ -3,7 +3,7 @@
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { GraduationCap, Briefcase, MapPin, ArrowRight, PlayCircle } from 'lucide-react';
+import { GraduationCap, ArrowRight, PlayCircle } from 'lucide-react';
 import Image from 'next/image';
 
 export function Hero() {
@@ -12,16 +12,15 @@ export function Hero() {
       <div className="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center z-10">
         <div className="text-left animate-in fade-in slide-in-from-left-8 duration-700">
           <Badge className="bg-primary/10 text-primary border-none mb-6 px-4 py-1 text-sm font-semibold">
-            India's Leading Corporate Training Platform
+            Empowering People. Transforming Performance.
           </Badge>
           
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.15] mb-6 text-[#1a2b3c]">
-            Learn. Practice. <br />
-            <span className="text-primary underline decoration-primary/20">Succeed</span> in your Career.
+            Driving <span className="text-primary">Business Growth</span> through Excellence.
           </h1>
 
           <p className="text-lg md:text-xl text-gray-600 max-w-xl mb-10 font-medium leading-relaxed">
-            NS Global brings you the most comprehensive and industry-relevant training programs to help you stay ahead in the competitive corporate world.
+            NS Global Learning Solutions delivers industry-focused corporate training designed to enhance leadership, productivity, and organizational impact.
           </p>
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-12">
@@ -60,7 +59,6 @@ export function Hero() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
           </div>
           
-          {/* Decorative elements */}
           <div className="absolute -top-6 -right-6 w-32 h-32 bg-primary/10 rounded-full -z-10" />
           <div className="absolute -bottom-10 -left-10 w-64 h-64 bg-primary/5 rounded-full -z-10" />
           
@@ -69,8 +67,8 @@ export function Hero() {
               <GraduationCap size={24} />
             </div>
             <div>
-              <p className="text-xs font-bold text-gray-400 uppercase tracking-tighter">New Program</p>
-              <p className="text-sm font-bold">Generative AI Mastery</p>
+              <p className="text-xs font-bold text-gray-400 uppercase tracking-tighter">Latest Module</p>
+              <p className="text-sm font-bold">AI & Digital Literacy</p>
             </div>
           </div>
         </div>
