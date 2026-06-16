@@ -9,7 +9,6 @@ import { WhyChooseUs } from '@/components/WhyChooseUs';
 import { AiNavigator } from '@/components/AiNavigator';
 import { Footer } from '@/components/Footer';
 import { Button } from '@/components/ui/button';
-import { SplashScreen } from '@/components/SplashScreen';
 import { Menu } from 'lucide-react';
 import {
   Sheet,
@@ -30,7 +29,6 @@ export default function Home() {
 
   return (
     <main className="relative min-h-screen bg-white">
-      <SplashScreen />
       <AuroraBackground />
       
       <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 px-6 py-4">
