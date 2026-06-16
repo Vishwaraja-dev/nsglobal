@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react';
 import { AuroraBackground } from '@/components/AuroraBackground';
 import { Hero } from '@/components/Hero';
@@ -7,6 +9,7 @@ import { WhyChooseUs } from '@/components/WhyChooseUs';
 import { AiNavigator } from '@/components/AiNavigator';
 import { Footer } from '@/components/Footer';
 import { Button } from '@/components/ui/button';
+import { SplashScreen } from '@/components/SplashScreen';
 import { Menu } from 'lucide-react';
 import {
   Sheet,
@@ -27,6 +30,7 @@ export default function Home() {
 
   return (
     <main className="relative min-h-screen bg-white">
+      <SplashScreen />
       <AuroraBackground />
       
       <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 px-6 py-4">
@@ -38,7 +42,7 @@ export default function Home() {
             </a>
             
             <div className="hidden lg:flex items-center gap-8 text-sm font-bold text-[#1a2b3c]/70">
-              {navLinks.slice(1).map((link) => (
+              {navLinks.map((link) => (
                 <a key={link.name} href={link.href} className="hover:text-primary transition-colors">
                   {link.name}
                 </a>
@@ -77,11 +81,21 @@ export default function Home() {
         </div>
       </nav>
 
-      <Hero />
-      <Programs />
-      <AiNavigator />
-      <WhyChooseUs />
-      <Industries />
+      <div id="home">
+        <Hero />
+      </div>
+      <div id="programs">
+        <Programs />
+      </div>
+      <div id="ai-advisor">
+        <AiNavigator />
+      </div>
+      <div id="why-us">
+        <WhyChooseUs />
+      </div>
+      <div id="industries">
+        <Industries />
+      </div>
       <Footer />
     </main>
   );

@@ -57,14 +57,6 @@
   .section-padding {
     @apply py-20 md:py-32 px-6;
   }
-
-  .reveal-on-scroll {
-    @apply opacity-0 translate-y-8 transition-all duration-1000 ease-out;
-  }
-
-  .reveal-on-scroll.visible {
-    @apply opacity-100 translate-y-0;
-  }
 }
 
 @layer utilities {
@@ -75,10 +67,39 @@
     font-family: 'Inter', sans-serif;
     font-weight: 700;
   }
-  .animation-delay-2000 {
-    animation-delay: 2s;
+
+  @keyframes splash-rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
   }
-  .animation-delay-4000 {
-    animation-delay: 4s;
+
+  @keyframes ball-merge {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(var(--tw-translate-x), var(--tw-translate-y)); }
+  }
+
+  .animate-splash-rotate {
+    animation: splash-rotate 2s linear infinite;
+  }
+
+  .animate-ball-merge-1 {
+    --tw-translate-x: 24px;
+    --tw-translate-y: 24px;
+    animation: ball-merge 1.5s ease-in-out infinite;
+  }
+  .animate-ball-merge-2 {
+    --tw-translate-x: -24px;
+    --tw-translate-y: 24px;
+    animation: ball-merge 1.5s ease-in-out infinite;
+  }
+  .animate-ball-merge-3 {
+    --tw-translate-x: -24px;
+    --tw-translate-y: -24px;
+    animation: ball-merge 1.5s ease-in-out infinite;
+  }
+  .animate-ball-merge-4 {
+    --tw-translate-x: 24px;
+    --tw-translate-y: -24px;
+    animation: ball-merge 1.5s ease-in-out infinite;
   }
 }
