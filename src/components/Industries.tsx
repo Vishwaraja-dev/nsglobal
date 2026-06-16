@@ -24,7 +24,7 @@ const industries = [
 
 export function Industries() {
   return (
-    <section className="section-padding bg-gray-50/50">
+    <section id="industries" className="section-padding bg-gray-50/50">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <Badge variant="secondary" className="bg-gray-200 text-gray-600 mb-4 font-bold px-3 py-1">

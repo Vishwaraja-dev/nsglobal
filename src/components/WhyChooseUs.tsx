@@ -49,7 +49,7 @@ const usps = [
 
 export function WhyChooseUs() {
   return (
-    <section className="section-padding">
+    <section id="why-us" className="section-padding">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <Badge className="bg-primary/10 text-primary mb-4 font-bold px-3 py-1">

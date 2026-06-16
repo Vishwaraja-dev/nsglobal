@@ -32,7 +32,7 @@ const programs = [
     duration: "4 Weeks",
     image: "https://picsum.photos/seed/comm1/400/250",
     keyLearning: ["Verbal & Non-Verbal", "Professional Email Writing", "Active Listening", "Conflict Resolution", "Influencing Skills"],
-    outcomes: ["Improved Collaboration", "Enhanced Professional Presence", "Better Client Communication"]
+    outcomes: ["Improved Collaboration", "Enhanced Professional Presence", "Better Team Coordination"]
   },
   { 
     title: "Leadership Development", 
@@ -41,7 +41,7 @@ const programs = [
     learners: "1.2k",
     duration: "8 Weeks",
     image: "https://picsum.photos/seed/lead1/400/250",
-    keyLearning: ["Leadership Mindset", "Strategic Thinking", "Coaching & Mentoring", "Change Management", "Building Teams"],
+    keyLearning: ["Leadership Mindset", "Situational Leadership", "Strategic Thinking", "Decision Making", "Building Teams"],
     outcomes: ["Strong Leadership Capabilities", "Better Team Performance", "Improved Employee Retention"]
   },
   { 
@@ -118,7 +118,7 @@ const programs = [
 
 export function Programs() {
   return (
-    <section className="section-padding bg-gray-50/50">
+    <section id="programs" className="section-padding bg-gray-50/50">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
           <div className="max-w-2xl">

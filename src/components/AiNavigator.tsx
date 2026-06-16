@@ -4,8 +4,7 @@ import React, { useState } from 'react';
 import { recommendPrograms, type AiPathNavigatorToolOutput } from '@/ai/flows/ai-path-navigator-tool';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
-import { Sparkles, Loader2, SendHorizontal, RotateCcw, BrainCircuit } from 'lucide-react';
+import { Sparkles, Loader2, RotateCcw, BrainCircuit } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 export function AiNavigator() {
@@ -32,7 +31,7 @@ export function AiNavigator() {
   };
 
   return (
-    <section className="section-padding">
+    <section id="ai-advisor" className="section-padding">
       <div className="max-w-5xl mx-auto bg-white rounded-3xl p-8 md:p-16 shadow-2xl shadow-primary/5 border border-gray-100 relative overflow-hidden">
         {/* Decorative AI Circuit Pattern */}
         <div className="absolute -top-10 -right-10 opacity-5 text-primary">

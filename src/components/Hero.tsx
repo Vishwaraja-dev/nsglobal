@@ -8,7 +8,7 @@ import Image from 'next/image';
 
 export function Hero() {
   return (
-    <section className="relative min-h-[90vh] flex flex-col items-center justify-center pt-32 pb-16 px-6 overflow-hidden">
+    <section id="home" className="relative min-h-[90vh] flex flex-col items-center justify-center pt-32 pb-16 px-6 overflow-hidden">
       <div className="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center z-10">
         <div className="text-left animate-in fade-in slide-in-from-left-8 duration-700">
           <Badge className="bg-primary/10 text-primary border-none mb-6 px-4 py-1 text-sm font-semibold">
@@ -24,9 +24,11 @@ export function Hero() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-12">
-            <Button size="lg" className="h-14 px-8 text-lg bg-primary hover:bg-primary/90 rounded-lg font-bold shadow-lg shadow-primary/20 group">
-              Get Started Now
-              <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+            <Button asChild size="lg" className="h-14 px-8 text-lg bg-primary hover:bg-primary/90 rounded-lg font-bold shadow-lg shadow-primary/20 group">
+              <a href="#programs">
+                Get Started Now
+                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+              </a>
             </Button>
             <Button variant="ghost" size="lg" className="h-14 px-6 text-lg text-gray-700 hover:text-primary transition-all font-semibold flex items-center gap-2">
               <PlayCircle className="h-6 w-6 text-primary" />
