@@ -1,4 +1,3 @@
-
 import type {Config} from 'tailwindcss';
 
 export default {
@@ -12,8 +11,7 @@ export default {
     extend: {
       fontFamily: {
         body: ['Inter', 'sans-serif'],
-        headline: ['Playfair Display', 'serif'],
-        code: ['Space Grotesk', 'monospace'],
+        headline: ['Inter', 'sans-serif'],
       },
       colors: {
         background: 'hsl(var(--background))',
@@ -90,16 +88,16 @@ export default {
           },
         },
         'aurora-drift': {
-          '0%': { transform: 'translate(0, 0) scale(1)' },
-          '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
-          '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
-          '100%': { transform: 'translate(0, 0) scale(1)' },
+          '0%': { transform: 'translate(0, 0) scale(1) rotate(0deg)' },
+          '33%': { transform: 'translate(100px, -50px) scale(1.2) rotate(120deg)' },
+          '66%': { transform: 'translate(-50px, 50px) scale(0.8) rotate(240deg)' },
+          '100%': { transform: 'translate(0, 0) scale(1) rotate(360deg)' },
         }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'aurora-slow': 'aurora-drift 20s infinite ease-in-out',
+        'aurora-slow': 'aurora-drift 25s infinite ease-in-out',
       },
     },
   },

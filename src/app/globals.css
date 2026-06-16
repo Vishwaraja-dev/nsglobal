@@ -41,14 +41,13 @@
 
 @layer components {
   .guvi-card {
-    @apply bg-white border border-gray-100 rounded-xl overflow-hidden transition-all duration-300;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    @apply bg-white/80 backdrop-blur-sm border border-gray-100 rounded-2xl overflow-hidden transition-all duration-500;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
   }
   
   .guvi-card:hover {
-    @apply border-primary/30;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-    transform: translateY(-4px);
+    @apply border-primary/30 -translate-y-2;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
   }
 
   .guvi-gradient-text {
@@ -56,7 +55,15 @@
   }
 
   .section-padding {
-    @apply py-16 md:py-24 px-6;
+    @apply py-20 md:py-32 px-6;
+  }
+
+  .reveal-on-scroll {
+    @apply opacity-0 translate-y-8 transition-all duration-1000 ease-out;
+  }
+
+  .reveal-on-scroll.visible {
+    @apply opacity-100 translate-y-0;
   }
 }
 
@@ -67,5 +74,11 @@
   .font-headline {
     font-family: 'Inter', sans-serif;
     font-weight: 700;
+  }
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+  .animation-delay-4000 {
+    animation-delay: 4s;
   }
 }
