@@ -68,38 +68,45 @@
     font-weight: 700;
   }
 
-  @keyframes splash-rotate {
+  @keyframes splash-orbit {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
   }
 
   @keyframes ball-merge {
-    0%, 100% { transform: translate(0, 0); }
-    50% { transform: translate(var(--tw-translate-x), var(--tw-translate-y)); }
+    0%, 100% { 
+      transform: translate(var(--tw-start-x), var(--tw-start-y)) scale(1);
+    }
+    50% { 
+      transform: translate(0, 0) scale(1.1);
+    }
   }
 
-  .animate-splash-rotate {
-    animation: splash-rotate 2s linear infinite;
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.2); }
   }
 
-  .animate-ball-merge-1 {
-    --tw-translate-x: 24px;
-    --tw-translate-y: 24px;
-    animation: ball-merge 1.5s ease-in-out infinite;
+  .animate-splash-orbit {
+    animation: splash-orbit 3s cubic-bezier(0.77, 0, 0.175, 1) infinite;
   }
-  .animate-ball-merge-2 {
-    --tw-translate-x: -24px;
-    --tw-translate-y: 24px;
-    animation: ball-merge 1.5s ease-in-out infinite;
+
+  .animate-ball-merge {
+    animation: ball-merge 2s cubic-bezier(0.77, 0, 0.175, 1) infinite;
   }
-  .animate-ball-merge-3 {
-    --tw-translate-x: -24px;
-    --tw-translate-y: -24px;
-    animation: ball-merge 1.5s ease-in-out infinite;
+
+  .animate-pulse-soft {
+    animation: pulse-soft 2s ease-in-out infinite;
   }
-  .animate-ball-merge-4 {
-    --tw-translate-x: 24px;
-    --tw-translate-y: -24px;
-    animation: ball-merge 1.5s ease-in-out infinite;
+
+  @keyframes aurora-drift {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+    33% { transform: translate(100px, -50px) scale(1.2) rotate(120deg); }
+    66% { transform: translate(-50px, 50px) scale(0.8) rotate(240deg); }
+    100% { transform: translate(0, 0) scale(1) rotate(360deg); }
+  }
+
+  .animate-aurora-slow {
+    animation: aurora-drift 25s infinite ease-in-out;
   }
 }

@@ -8,38 +8,56 @@ export function SplashScreen() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsVisible(false);
-    }, 2500);
+    }, 2800);
     return () => clearTimeout(timer);
   }, []);
 
   if (!isVisible) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-white animate-out fade-out duration-700 fill-mode-forwards">
-      <div className="relative flex items-center justify-center">
-        {/* Container for rotation */}
-        <div className="relative w-24 h-24 animate-splash-rotate">
+    <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white animate-out fade-out duration-1000 fill-mode-forwards">
+      <div className="relative flex items-center justify-center mb-12">
+        {/* Animated Background Pulse */}
+        <div className="absolute w-32 h-32 bg-primary/5 rounded-full animate-pulse-soft blur-2xl" />
+        
+        {/* Container for Orbit */}
+        <div className="relative w-20 h-20 animate-splash-orbit">
           {/* Top Left Ball */}
-          <div className="absolute top-0 left-0 w-6 h-6 bg-primary rounded-full animate-ball-merge-1" />
+          <div 
+            className="absolute top-0 left-0 w-7 h-7 bg-primary rounded-full shadow-lg shadow-primary/20 animate-ball-merge" 
+            style={{ '--tw-start-x': '-12px', '--tw-start-y': '-12px' } as React.CSSProperties}
+          />
           {/* Top Right Ball */}
-          <div className="absolute top-0 right-0 w-6 h-6 bg-primary/80 rounded-full animate-ball-merge-2" />
+          <div 
+            className="absolute top-0 right-0 w-7 h-7 bg-primary/90 rounded-full shadow-lg shadow-primary/20 animate-ball-merge" 
+            style={{ '--tw-start-x': '12px', '--tw-start-y': '-12px' } as React.CSSProperties}
+          />
           {/* Bottom Right Ball */}
-          <div className="absolute bottom-0 right-0 w-6 h-6 bg-primary/60 rounded-full animate-ball-merge-3" />
+          <div 
+            className="absolute bottom-0 right-0 w-7 h-7 bg-primary/80 rounded-full shadow-lg shadow-primary/20 animate-ball-merge" 
+            style={{ '--tw-start-x': '12px', '--tw-start-y': '12px' } as React.CSSProperties}
+          />
           {/* Bottom Left Ball */}
-          <div className="absolute bottom-0 left-0 w-6 h-6 bg-primary/40 rounded-full animate-ball-merge-4" />
+          <div 
+            className="absolute bottom-0 left-0 w-7 h-7 bg-primary/70 rounded-full shadow-lg shadow-primary/20 animate-ball-merge" 
+            style={{ '--tw-start-x': '-12px', '--tw-start-y': '12px' } as React.CSSProperties}
+          />
         </div>
         
-        {/* Centered pulse ball that appears when they merge */}
-        <div className="absolute w-8 h-8 bg-primary rounded-full animate-pulse blur-sm opacity-50" />
+        {/* Central Core Glow */}
+        <div className="absolute w-6 h-6 bg-primary rounded-full blur-sm opacity-50" />
       </div>
       
-      <div className="absolute bottom-12 text-center">
-        <h2 className="text-2xl font-black text-[#1a2b3c] flex items-center gap-1">
+      <div className="text-center animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-300">
+        <h2 className="text-3xl font-black text-[#1a2b3c] flex items-center gap-1 tracking-tighter">
           <span className="text-primary">NS</span>
           <span>GLOBAL</span>
         </h2>
-        <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mt-2 animate-pulse">
-          Initializing Excellence
+        <div className="h-1 w-12 bg-primary/20 mx-auto mt-3 rounded-full overflow-hidden">
+          <div className="h-full bg-primary w-full -translate-x-full animate-in slide-in-from-left duration-[2500ms]" />
+        </div>
+        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.3em] mt-4 opacity-70">
+          Transforming Performance
         </p>
       </div>
     </div>
