@@ -4,62 +4,108 @@ import React, { useEffect, useState } from 'react';
 
 export function SplashScreen() {
   const [isVisible, setIsVisible] = useState(true);
+  const [isExiting, setIsExiting] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
+    const exitTimer = setTimeout(() => {
+      setIsExiting(true);
+    }, 2500);
+
+    const removeTimer = setTimeout(() => {
       setIsVisible(false);
-    }, 2800);
-    return () => clearTimeout(timer);
+    }, 3500);
+
+    return () => {
+      clearTimeout(exitTimer);
+      clearTimeout(removeTimer);
+    };
   }, []);
 
   if (!isVisible) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white animate-out fade-out duration-1000 fill-mode-forwards">
-      <div className="relative flex items-center justify-center mb-12">
-        {/* Animated Background Pulse */}
-        <div className="absolute w-32 h-32 bg-primary/5 rounded-full animate-pulse-soft blur-2xl" />
-        
-        {/* Container for Orbit */}
-        <div className="relative w-20 h-20 animate-splash-orbit">
-          {/* Top Left Ball */}
-          <div 
-            className="absolute top-0 left-0 w-7 h-7 bg-primary rounded-full shadow-lg shadow-primary/20 animate-ball-merge" 
-            style={{ '--tw-start-x': '-12px', '--tw-start-y': '-12px' } as React.CSSProperties}
-          />
-          {/* Top Right Ball */}
-          <div 
-            className="absolute top-0 right-0 w-7 h-7 bg-primary/90 rounded-full shadow-lg shadow-primary/20 animate-ball-merge" 
-            style={{ '--tw-start-x': '12px', '--tw-start-y': '-12px' } as React.CSSProperties}
-          />
-          {/* Bottom Right Ball */}
-          <div 
-            className="absolute bottom-0 right-0 w-7 h-7 bg-primary/80 rounded-full shadow-lg shadow-primary/20 animate-ball-merge" 
-            style={{ '--tw-start-x': '12px', '--tw-start-y': '12px' } as React.CSSProperties}
-          />
-          {/* Bottom Left Ball */}
-          <div 
-            className="absolute bottom-0 left-0 w-7 h-7 bg-primary/70 rounded-full shadow-lg shadow-primary/20 animate-ball-merge" 
-            style={{ '--tw-start-x': '-12px', '--tw-start-y': '12px' } as React.CSSProperties}
-          />
-        </div>
-        
-        {/* Central Core Glow */}
-        <div className="absolute w-6 h-6 bg-primary rounded-full blur-sm opacity-50" />
+    <div className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0A0F1E] transition-all duration-1000 ease-in-out ${isExiting ? 'opacity-0 scale-110 pointer-events-none' : 'opacity-100'}`}>
+      {/* Background Ambient Glow */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] animate-pulse" />
       </div>
-      
-      <div className="text-center animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-300">
-        <h2 className="text-3xl font-black text-[#1a2b3c] flex items-center gap-1 tracking-tighter">
-          <span className="text-primary">NS</span>
-          <span>GLOBAL</span>
-        </h2>
-        <div className="h-1 w-12 bg-primary/20 mx-auto mt-3 rounded-full overflow-hidden">
-          <div className="h-full bg-primary w-full -translate-x-full animate-in slide-in-from-left duration-[2500ms]" />
+
+      <div className="relative flex flex-col items-center">
+        {/* Futuristic Gooey Merge Animation */}
+        <div className="relative w-32 h-32 flex items-center justify-center">
+          <svg className="absolute w-full h-full" viewBox="0 0 100 100">
+            <defs>
+              <filter id="goo">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+                <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo" />
+                <feBlend in="SourceGraphic" in2="goo" />
+              </filter>
+            </defs>
+            <g filter="url(#goo)" className="fill-primary">
+              {/* Central Core */}
+              <circle cx="50" cy="50" r="10" className="animate-pulse" />
+              
+              {/* Orbiting Energy Nodes */}
+              <circle cx="50" cy="50" r="6" className="animate-node-merge-1" />
+              <circle cx="50" cy="50" r="6" className="animate-node-merge-2" />
+              <circle cx="50" cy="50" r="6" className="animate-node-merge-3" />
+              <circle cx="50" cy="50" r="6" className="animate-node-merge-4" />
+            </g>
+          </svg>
+          
+          {/* Outer Technical Rings */}
+          <div className="absolute w-full h-full border border-white/5 rounded-full animate-[spin_10s_linear_infinite]" />
+          <div className="absolute w-[85%] h-[85%] border border-primary/20 rounded-full animate-[spin_6s_linear_infinite_reverse]" />
+          <div className="absolute w-[70%] h-[70%] border-t border-primary/40 rounded-full animate-spin" />
         </div>
-        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.3em] mt-4 opacity-70">
-          Transforming Performance
-        </p>
+
+        {/* Brand Reveal */}
+        <div className="mt-16 text-center space-y-4">
+          <div className="flex items-center justify-center gap-2 overflow-hidden">
+            <span className="text-primary font-black text-4xl tracking-tighter animate-in slide-in-from-bottom duration-700">NS</span>
+            <span className="font-serif italic text-white tracking-[0.3em] text-2xl animate-in slide-in-from-bottom duration-700 delay-100">GLOBAL</span>
+          </div>
+          
+          <div className="flex flex-col items-center gap-2">
+            <div className="h-[1px] w-48 bg-white/10 relative overflow-hidden">
+              <div className="absolute h-full bg-primary w-full -translate-x-full animate-[loading-bar_2s_ease-in-out_infinite]" />
+            </div>
+            <p className="text-[10px] font-bold text-white/30 uppercase tracking-[0.8em] mt-2 animate-pulse">
+              Initializing Neural Pathways
+            </p>
+          </div>
+        </div>
       </div>
+
+      <style jsx>{`
+        @keyframes loading-bar {
+          0% { transform: translateX(-100%); }
+          50% { transform: translateX(0); }
+          100% { transform: translateX(100%); }
+        }
+        
+        .animate-node-merge-1 { animation: node-1 3s cubic-bezier(0.77, 0, 0.175, 1) infinite; }
+        .animate-node-merge-2 { animation: node-2 3s cubic-bezier(0.77, 0, 0.175, 1) infinite; }
+        .animate-node-merge-3 { animation: node-3 3s cubic-bezier(0.77, 0, 0.175, 1) infinite; }
+        .animate-node-merge-4 { animation: node-4 3s cubic-bezier(0.77, 0, 0.175, 1) infinite; }
+
+        @keyframes node-1 {
+          0%, 100% { transform: translate(0, -35px); }
+          50% { transform: translate(0, 0); }
+        }
+        @keyframes node-2 {
+          0%, 100% { transform: translate(35px, 0); }
+          50% { transform: translate(0, 0); }
+        }
+        @keyframes node-3 {
+          0%, 100% { transform: translate(0, 35px); }
+          50% { transform: translate(0, 0); }
+        }
+        @keyframes node-4 {
+          0%, 100% { transform: translate(-35px, 0); }
+          50% { transform: translate(0, 0); }
+        }
+      `}</style>
     </div>
   );
 }
