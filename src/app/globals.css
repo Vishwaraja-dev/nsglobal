@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 210 20% 98%; /* Soft Grey background */
+    --background: 84 30% 98%; /* Very light Green-Yellow Aura */
     --foreground: 222 47% 11%; /* Deep Navy Text */
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
@@ -14,16 +14,16 @@
     --primary-foreground: 0 0% 100%;
     --secondary: 161 94% 30%; /* Fresh Emerald */
     --secondary-foreground: 0 0% 100%;
-    --muted: 210 40% 96.1%;
+    --muted: 84 20% 95%;
     --muted-foreground: 215.4 16.3% 46.9%;
     --accent: 221 83% 53%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
+    --border: 84 20% 92%;
+    --input: 84 20% 92%;
     --ring: 221 83% 53%;
-    --radius: 0.5rem;
+    --radius: 0rem; /* Sharp corporate luxury edges */
   }
 
   * {
@@ -45,24 +45,24 @@
 
 @layer components {
   .luxury-card {
-    @apply relative bg-white/60 backdrop-blur-xl border border-white/40 rounded-none overflow-hidden transition-all duration-500 shadow-sm hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1;
+    @apply relative bg-white/70 backdrop-blur-2xl border border-white/50 rounded-none overflow-hidden transition-all duration-700 shadow-sm hover:shadow-2xl hover:shadow-primary/5 hover:-translate-y-2;
   }
 
   .section-padding {
-    @apply py-20 px-6 md:py-[140px];
+    @apply py-16 px-6 md:py-[120px];
   }
 
   .glass-nav {
-    @apply fixed top-0 left-0 right-0 z-50 bg-white/60 backdrop-blur-xl border-b border-white/20 px-6 py-4;
+    @apply fixed top-0 left-0 right-0 z-50 bg-white/40 backdrop-blur-2xl border-b border-white/30 px-6 py-4 transition-all duration-500;
   }
 
   .shimmer-btn {
-    @apply relative overflow-hidden transition-all duration-300;
+    @apply relative overflow-hidden transition-all duration-500;
   }
 
   .shimmer-btn::after {
     content: '';
-    @apply absolute top-0 -left-full w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent skew-x-[-25deg] transition-all duration-1000;
+    @apply absolute top-0 -left-full w-full h-full bg-gradient-to-r from-transparent via-white/40 to-transparent skew-x-[-25deg] transition-all duration-1000;
   }
 
   .shimmer-btn:hover::after {
@@ -70,22 +70,17 @@
   }
 
   .neon-text-green {
-    text-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+    text-shadow: 0 0 20px rgba(16, 185, 129, 0.1);
   }
 
   .neon-text-blue {
-    text-shadow: 0 0 20px rgba(37, 99, 235, 0.15);
+    text-shadow: 0 0 20px rgba(37, 99, 235, 0.1);
   }
 }
 
-@keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-  100% { transform: translateY(0px); }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
+@keyframes logo-path {
+  0%, 100% { stroke-dasharray: 100, 0; stroke-dashoffset: 0; opacity: 0.8; }
+  50% { stroke-dasharray: 50, 50; stroke-dashoffset: 25; opacity: 1; stroke: #2563EB; }
 }
 
 @keyframes corner-move-top {
@@ -117,20 +112,20 @@
 }
 
 .animate-corner-move-top {
-  animation: corner-move-top 4s linear infinite;
+  animation: corner-move-top 3s linear infinite;
 }
 
 .animate-corner-move-right {
-  animation: corner-move-right 4s linear infinite;
-  animation-delay: 1s;
+  animation: corner-move-right 3s linear infinite;
+  animation-delay: 0.75s;
 }
 
 .animate-corner-move-bottom {
-  animation: corner-move-bottom 4s linear infinite;
-  animation-delay: 2s;
+  animation: corner-move-bottom 3s linear infinite;
+  animation-delay: 1.5s;
 }
 
 .animate-corner-move-left {
-  animation: corner-move-left 4s linear infinite;
-  animation-delay: 3s;
+  animation: corner-move-left 3s linear infinite;
+  animation-delay: 2.25s;
 }
