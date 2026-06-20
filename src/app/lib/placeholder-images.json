@@ -2,10 +2,70 @@
 {
   "placeholderImages": [
     {
-      "id": "hero-bg",
-      "description": "Abstract corporate training visual",
-      "imageUrl": "https://picsum.photos/seed/nsglobal1/1200/800",
-      "imageHint": "corporate training"
+      "id": "hero-main",
+      "description": "Futuristic professional excellence",
+      "imageUrl": "https://picsum.photos/seed/nsfuturistic/800/1000",
+      "imageHint": "futuristic education"
+    },
+    {
+      "id": "sales-training",
+      "description": "Strategic sales growth",
+      "imageUrl": "https://picsum.photos/seed/sales-ns/800/600",
+      "imageHint": "corporate sales"
+    },
+    {
+      "id": "business-comm",
+      "description": "Professional communication",
+      "imageUrl": "https://picsum.photos/seed/comm-ns/800/600",
+      "imageHint": "business communication"
+    },
+    {
+      "id": "leadership",
+      "description": "Executive leadership",
+      "imageUrl": "https://picsum.photos/seed/lead-ns/800/600",
+      "imageHint": "executive leadership"
+    },
+    {
+      "id": "customer-service",
+      "description": "Service excellence",
+      "imageUrl": "https://picsum.photos/seed/cust-ns/800/600",
+      "imageHint": "customer service"
+    },
+    {
+      "id": "negotiation",
+      "description": "Negotiation mastery",
+      "imageUrl": "https://picsum.photos/seed/neg-ns/800/600",
+      "imageHint": "business negotiation"
+    },
+    {
+      "id": "presentation",
+      "description": "Presentation impact",
+      "imageUrl": "https://picsum.photos/seed/pres-ns/800/600",
+      "imageHint": "public speaking"
+    },
+    {
+      "id": "emotional-intelligence",
+      "description": "Human-centric intelligence",
+      "imageUrl": "https://picsum.photos/seed/ei-ns/800/600",
+      "imageHint": "emotional intelligence"
+    },
+    {
+      "id": "team-building",
+      "description": "Team collaboration",
+      "imageUrl": "https://picsum.photos/seed/team-ns/800/600",
+      "imageHint": "team building"
+    },
+    {
+      "id": "time-management",
+      "description": "Productivity efficiency",
+      "imageUrl": "https://picsum.photos/seed/time-ns/800/600",
+      "imageHint": "productivity efficiency"
+    },
+    {
+      "id": "ai-skills",
+      "description": "AI and digital transformation",
+      "imageUrl": "https://picsum.photos/seed/ai-ns/800/600",
+      "imageHint": "artificial intelligence"
     }
   ]
 }
