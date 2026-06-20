@@ -37,17 +37,38 @@ export default function Home() {
     { name: "Sectors", href: "#industries" },
   ];
 
+  const Logo = ({ className = "" }: { className?: string }) => (
+    <div className={`flex items-center gap-0 group cursor-pointer ${className}`}>
+      <div className="relative">
+        <span className="text-primary font-black text-4xl tracking-tighter transition-all duration-500 group-hover:tracking-normal group-hover:text-white">NS</span>
+        <svg className="absolute -bottom-1 -left-1 w-[120%] h-4 overflow-visible" viewBox="0 0 100 20">
+          <path 
+            d="M 5 15 Q 50 25 95 15" 
+            fill="none" 
+            stroke="#D4AF37" 
+            strokeWidth="3" 
+            strokeLinecap="round"
+            className="animate-[logo-path_2s_ease-in-out_infinite]"
+          />
+        </svg>
+      </div>
+      <div className="ml-4 flex flex-col -space-y-1">
+        <span className="font-serif italic font-medium text-white tracking-[0.25em] text-xl">GLOBAL</span>
+        <span className="text-[7px] text-white/30 font-bold uppercase tracking-[0.5em] font-sans">Learning Solutions</span>
+      </div>
+    </div>
+  );
+
   return (
     <>
       <SplashScreen />
       <main className={`relative min-h-screen transition-all duration-1000 ${showContent ? 'opacity-100' : 'opacity-0'}`}>
         <AuroraBackground />
         
-        <nav className="glass-nav">
+        <nav className="glass-nav py-4">
           <div className="max-w-7xl mx-auto flex items-center justify-between">
-            <a href="#home" className="flex items-center gap-2 group">
-              <span className="text-primary font-black text-3xl tracking-tighter transition-transform group-hover:scale-110">NS</span>
-              <span className="font-serif italic font-medium text-white tracking-widest text-xl">GLOBAL</span>
+            <a href="#home">
+              <Logo />
             </a>
             
             <div className="hidden lg:flex items-center gap-12 text-[10px] font-bold uppercase tracking-[0.4em] text-white/50">
@@ -72,9 +93,8 @@ export default function Home() {
                 </SheetTrigger>
                 <SheetContent side="right" className="bg-[#0A0F1E] border-l-white/5 text-white">
                   <SheetHeader>
-                    <SheetTitle className="text-left flex items-center gap-2">
-                      <span className="text-primary font-black text-2xl">NS</span>
-                      <span className="font-serif italic text-white tracking-widest text-xl">GLOBAL</span>
+                    <SheetTitle className="text-left">
+                      <Logo className="scale-75 origin-left" />
                     </SheetTitle>
                   </SheetHeader>
                   <div className="flex flex-col gap-8 mt-20">
@@ -118,6 +138,13 @@ export default function Home() {
           <Footer />
         </div>
       </main>
+
+      <style jsx global>{`
+        @keyframes logo-path {
+          0%, 100% { stroke-dasharray: 100, 0; stroke-dashoffset: 0; opacity: 0.8; }
+          50% { stroke-dasharray: 50, 50; stroke-dashoffset: 25; opacity: 1; stroke: #4F46E5; }
+        }
+      `}</style>
     </>
   );
 }

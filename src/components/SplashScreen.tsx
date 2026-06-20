@@ -42,10 +42,7 @@ export function SplashScreen() {
               </filter>
             </defs>
             <g filter="url(#goo)" className="fill-primary">
-              {/* Central Core */}
               <circle cx="50" cy="50" r="10" className="animate-pulse" />
-              
-              {/* Orbiting Energy Nodes */}
               <circle cx="50" cy="50" r="6" className="animate-node-merge-1" />
               <circle cx="50" cy="50" r="6" className="animate-node-merge-2" />
               <circle cx="50" cy="50" r="6" className="animate-node-merge-3" />
@@ -53,17 +50,31 @@ export function SplashScreen() {
             </g>
           </svg>
           
-          {/* Outer Technical Rings */}
           <div className="absolute w-full h-full border border-white/5 rounded-full animate-[spin_10s_linear_infinite]" />
           <div className="absolute w-[85%] h-[85%] border border-primary/20 rounded-full animate-[spin_6s_linear_infinite_reverse]" />
           <div className="absolute w-[70%] h-[70%] border-t border-primary/40 rounded-full animate-spin" />
         </div>
 
         {/* Brand Reveal */}
-        <div className="mt-16 text-center space-y-4">
-          <div className="flex items-center justify-center gap-2 overflow-hidden">
-            <span className="text-primary font-black text-4xl tracking-tighter animate-in slide-in-from-bottom duration-700">NS</span>
-            <span className="font-serif italic text-white tracking-[0.3em] text-2xl animate-in slide-in-from-bottom duration-700 delay-100">GLOBAL</span>
+        <div className="mt-16 text-center space-y-6">
+          <div className="flex items-center justify-center gap-0 group">
+            <div className="relative animate-in slide-in-from-bottom duration-700">
+              <span className="text-primary font-black text-5xl tracking-tighter">NS</span>
+              <svg className="absolute -bottom-1 -left-1 w-[120%] h-4 overflow-visible" viewBox="0 0 100 20">
+                <path 
+                  d="M 5 15 Q 50 25 95 15" 
+                  fill="none" 
+                  stroke="#D4AF37" 
+                  strokeWidth="3" 
+                  strokeLinecap="round"
+                  className="animate-[logo-path_2s_ease-in-out_infinite]"
+                />
+              </svg>
+            </div>
+            <div className="ml-5 flex flex-col -space-y-1 animate-in slide-in-from-bottom duration-700 delay-100">
+              <span className="font-serif italic font-medium text-white tracking-[0.3em] text-3xl">GLOBAL</span>
+              <span className="text-[10px] text-white/30 font-bold uppercase tracking-[0.8em] font-sans">Learning Solutions</span>
+            </div>
           </div>
           
           <div className="flex flex-col items-center gap-2">
@@ -71,7 +82,7 @@ export function SplashScreen() {
               <div className="absolute h-full bg-primary w-full -translate-x-full animate-[loading-bar_2s_ease-in-out_infinite]" />
             </div>
             <p className="text-[10px] font-bold text-white/30 uppercase tracking-[0.8em] mt-2 animate-pulse">
-              Initializing Neural Pathways
+              Architecting Excellence
             </p>
           </div>
         </div>
@@ -82,6 +93,11 @@ export function SplashScreen() {
           0% { transform: translateX(-100%); }
           50% { transform: translateX(0); }
           100% { transform: translateX(100%); }
+        }
+
+        @keyframes logo-path {
+          0%, 100% { stroke-dasharray: 100, 0; stroke-dashoffset: 0; opacity: 0.8; }
+          50% { stroke-dasharray: 50, 50; stroke-dashoffset: 25; opacity: 1; stroke: #4F46E5; }
         }
         
         .animate-node-merge-1 { animation: node-1 3s cubic-bezier(0.77, 0, 0.175, 1) infinite; }

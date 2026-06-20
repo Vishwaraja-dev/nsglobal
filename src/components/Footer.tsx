@@ -5,18 +5,36 @@ import { Separator } from '@/components/ui/separator';
 import { Facebook, Linkedin, Twitter, Mail, Phone, MapPin, Youtube } from 'lucide-react';
 
 export function Footer() {
+  const Logo = ({ className = "" }: { className?: string }) => (
+    <div className={`flex items-center gap-0 group cursor-pointer ${className}`}>
+      <div className="relative">
+        <span className="text-primary font-black text-4xl tracking-tighter">NS</span>
+        <svg className="absolute -bottom-1 -left-1 w-[120%] h-4 overflow-visible" viewBox="0 0 100 20">
+          <path 
+            d="M 5 15 Q 50 25 95 15" 
+            fill="none" 
+            stroke="#D4AF37" 
+            strokeWidth="3" 
+            strokeLinecap="round"
+          />
+        </svg>
+      </div>
+      <div className="ml-4 flex flex-col -space-y-1">
+        <span className="font-serif italic font-medium text-white tracking-[0.25em] text-3xl">GLOBAL</span>
+        <span className="text-[9px] text-white/30 font-bold uppercase tracking-[0.5em] font-sans">Learning Solutions</span>
+      </div>
+    </div>
+  );
+
   return (
     <footer className="pt-32 pb-16 px-6">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-20 mb-32">
           <div className="lg:col-span-5 space-y-12">
             <div>
-              <h2 className="text-3xl font-bold mb-6 flex items-center gap-3">
-                <span className="text-primary font-black text-4xl tracking-tighter">NS</span>
-                <span className="font-serif italic font-medium tracking-widest text-3xl text-white">GLOBAL</span>
-              </h2>
+              <Logo className="mb-8" />
               <p className="text-white/30 max-w-md leading-relaxed font-light font-sans italic text-lg">
-                India's premiere corporate upskilling destination. Architecting the next generation of global industry leaders.
+                India's premiere corporate upskilling destination. Architecting the next generation of global industry leaders through performance-driven learning.
               </p>
             </div>
             <div className="flex gap-10">
