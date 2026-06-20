@@ -87,3 +87,50 @@
 .animate-float {
   animation: float 6s ease-in-out infinite;
 }
+
+@keyframes corner-move-top {
+  0% { transform: translateX(-100%); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
+@keyframes corner-move-right {
+  0% { transform: translateY(-100%); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+@keyframes corner-move-bottom {
+  0% { transform: translateX(100%); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(-100%); opacity: 0; }
+}
+
+@keyframes corner-move-left {
+  0% { transform: translateY(100%); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(-100%); opacity: 0; }
+}
+
+.animate-corner-move-top {
+  animation: corner-move-top 4s linear infinite;
+}
+
+.animate-corner-move-right {
+  animation: corner-move-right 4s linear infinite;
+  animation-delay: 1s;
+}
+
+.animate-corner-move-bottom {
+  animation: corner-move-bottom 4s linear infinite;
+  animation-delay: 2s;
+}
+
+.animate-corner-move-left {
+  animation: corner-move-left 4s linear infinite;
+  animation-delay: 3s;
+}

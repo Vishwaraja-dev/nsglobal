@@ -134,7 +134,15 @@ export function Programs() {
           {programs.map((program, idx) => {
             return (
               <div key={idx} className="luxury-card group">
-                <div className="p-12 space-y-10 min-h-[450px] flex flex-col justify-between">
+                {/* Corner Light Streaks */}
+                <div className="absolute inset-0 pointer-events-none overflow-hidden">
+                  <div className="absolute top-0 left-0 w-32 h-[1px] bg-gradient-to-r from-transparent via-primary/40 to-transparent -translate-x-full animate-corner-move-top" />
+                  <div className="absolute top-0 right-0 h-32 w-[1px] bg-gradient-to-b from-transparent via-secondary/40 to-transparent -translate-y-full animate-corner-move-right" />
+                  <div className="absolute bottom-0 right-0 w-32 h-[1px] bg-gradient-to-r from-transparent via-primary/40 to-transparent translate-x-full animate-corner-move-bottom" />
+                  <div className="absolute bottom-0 left-0 h-32 w-[1px] bg-gradient-to-b from-transparent via-secondary/40 to-transparent translate-y-full animate-corner-move-left" />
+                </div>
+
+                <div className="p-12 space-y-10 min-h-[450px] flex flex-col justify-between relative z-10">
                   <div className="space-y-8">
                     <div className="flex justify-between items-start">
                       <Badge className="bg-slate-50 text-primary border-slate-100 font-bold uppercase tracking-[0.2em] text-[8px] px-4 py-2">
