@@ -49,13 +49,13 @@ export function SplashScreen() {
           </svg>
           
           <div className="absolute w-full h-full border border-slate-100 rounded-full animate-[spin_10s_linear_infinite]" />
-          <div className="absolute w-[85%] h-[85%] border border-primary/10 rounded-full animate-[spin_6s_linear_infinite_reverse]" />
-          <div className="absolute w-[70%] h-[70%] border-t border-primary/30 rounded-full animate-spin" />
+          <div className="absolute w-[85%] h-[85%] border border-primary/5 rounded-full animate-[spin_6s_linear_infinite_reverse]" />
+          <div className="absolute w-[70%] h-[70%] border-t border-primary/20 rounded-full animate-spin" />
         </div>
 
         <div className="mt-16 text-center space-y-6">
           <div className="flex items-center justify-center gap-0 group">
-            <div className="relative animate-in slide-in-from-bottom duration-700">
+            <div className="relative">
               <span className="text-primary font-black text-5xl tracking-tighter">NS</span>
               <svg className="absolute -bottom-1 -left-1 w-[120%] h-4 overflow-visible" viewBox="0 0 100 20">
                 <path 
@@ -68,14 +68,14 @@ export function SplashScreen() {
                 />
               </svg>
             </div>
-            <div className="ml-5 flex flex-col -space-y-1 animate-in slide-in-from-bottom duration-700 delay-100">
+            <div className="ml-5 flex flex-col -space-y-1">
               <span className="font-serif italic font-medium text-foreground tracking-[0.3em] text-3xl">GLOBAL</span>
               <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-[0.8em] font-sans">Learning Solutions</span>
             </div>
           </div>
           
           <div className="flex flex-col items-center gap-2">
-            <div className="h-[1px] w-48 bg-slate-100 relative overflow-hidden">
+            <div className="h-[1px] w-48 bg-slate-50 relative overflow-hidden">
               <div className="absolute h-full bg-primary w-full -translate-x-full animate-[loading-bar_2s_ease-in-out_infinite]" />
             </div>
             <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.8em] mt-2 animate-pulse">

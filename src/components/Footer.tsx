@@ -27,7 +27,7 @@ export function Footer() {
   );
 
   return (
-    <footer className="pt-32 pb-16 px-6 bg-slate-50 border-t border-slate-200">
+    <footer className="pt-32 pb-16 px-6 bg-white border-t border-slate-100">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-20 mb-32">
           <div className="lg:col-span-5 space-y-12">
@@ -87,7 +87,7 @@ export function Footer() {
           </div>
         </div>
 
-        <Separator className="bg-slate-200 mb-16" />
+        <Separator className="bg-slate-100 mb-16" />
         
         <div className="flex flex-col md:flex-row items-center justify-between gap-10 text-[10px] font-bold text-muted-foreground uppercase tracking-[0.6em]">
           <p>© {new Date().getFullYear()} NS GLOBAL PVT LTD.</p>

@@ -17,14 +17,13 @@ export function AuroraBackground() {
     let particles: Particle[] = [];
     let orbs: Orb[] = [];
     let lightStreaks: LightStreak[] = [];
-    let scanlineY = 0;
 
     const colors = {
-      blue: 'rgba(37, 99, 235, 0.15)',
-      green: 'rgba(16, 185, 129, 0.15)',
-      teal: 'rgba(20, 184, 166, 0.15)',
-      softBlue: 'rgba(147, 197, 253, 0.1)',
-      softGreen: 'rgba(167, 243, 208, 0.1)',
+      blue: 'rgba(37, 99, 235, 0.08)',
+      green: 'rgba(16, 185, 129, 0.08)',
+      teal: 'rgba(20, 184, 166, 0.08)',
+      softBlue: 'rgba(147, 197, 253, 0.05)',
+      softGreen: 'rgba(167, 243, 208, 0.05)',
     };
 
     class Particle {
@@ -32,8 +31,8 @@ export function AuroraBackground() {
       constructor() {
         this.x = Math.random() * width;
         this.y = Math.random() * height;
-        this.vx = (Math.random() - 0.5) * 0.4;
-        this.vy = (Math.random() - 0.5) * 0.4;
+        this.vx = (Math.random() - 0.5) * 0.3;
+        this.vy = (Math.random() - 0.5) * 0.3;
         this.size = Math.random() * 1.5 + 0.5;
       }
       update() {
@@ -48,8 +47,8 @@ export function AuroraBackground() {
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < 150) {
             const force = (150 - dist) / 150;
-            this.x += (dx / dist) * force * 3;
-            this.y += (dy / dist) * force * 3;
+            this.x += (dx / dist) * force * 2;
+            this.y += (dy / dist) * force * 2;
           }
         }
       }
@@ -57,7 +56,7 @@ export function AuroraBackground() {
         if (!ctx) return;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(37, 99, 235, 0.2)';
+        ctx.fillStyle = 'rgba(37, 99, 235, 0.05)';
         ctx.fill();
       }
     }
@@ -67,15 +66,15 @@ export function AuroraBackground() {
       constructor(color: string) {
         this.x = Math.random() * width;
         this.y = Math.random() * height;
-        this.r = Math.random() * 250 + 200;
+        this.r = Math.random() * 300 + 250;
         this.color = color;
         this.angle = Math.random() * Math.PI * 2;
-        this.speed = 0.001 + Math.random() * 0.001;
+        this.speed = 0.0005 + Math.random() * 0.0005;
       }
       update() {
         this.angle += this.speed;
-        this.x += Math.cos(this.angle) * 0.6;
-        this.y += Math.sin(this.angle) * 0.6;
+        this.x += Math.cos(this.angle) * 0.4;
+        this.y += Math.sin(this.angle) * 0.4;
       }
       draw() {
         if (!ctx) return;
@@ -83,11 +82,9 @@ export function AuroraBackground() {
         grad.addColorStop(0, this.color);
         grad.addColorStop(1, 'transparent');
         ctx.fillStyle = grad;
-        ctx.globalCompositeOperation = 'multiply';
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
         ctx.fill();
-        ctx.globalCompositeOperation = 'source-over';
       }
     }
 
@@ -96,9 +93,9 @@ export function AuroraBackground() {
       constructor() {
         this.x = Math.random() * width;
         this.y = Math.random() * height;
-        this.length = Math.random() * 400 + 200;
+        this.length = Math.random() * 500 + 300;
         this.angle = Math.random() * Math.PI * 2;
-        this.rotSpeed = (Math.random() - 0.5) * 0.005;
+        this.rotSpeed = (Math.random() - 0.5) * 0.002;
       }
       update() {
         this.angle += this.rotSpeed;
@@ -110,7 +107,7 @@ export function AuroraBackground() {
         ctx.rotate(this.angle);
         const grad = ctx.createLinearGradient(-this.length / 2, 0, this.length / 2, 0);
         grad.addColorStop(0, 'transparent');
-        grad.addColorStop(0.5, 'rgba(16, 185, 129, 0.05)');
+        grad.addColorStop(0.5, 'rgba(16, 185, 129, 0.03)');
         grad.addColorStop(1, 'transparent');
         ctx.fillStyle = grad;
         ctx.fillRect(-this.length / 2, -1, this.length, 1);
@@ -134,9 +131,9 @@ export function AuroraBackground() {
 
     const drawGrid = () => {
       if (!ctx) return;
-      ctx.strokeStyle = 'rgba(0, 0, 0, 0.03)';
+      ctx.strokeStyle = 'rgba(37, 99, 235, 0.02)';
       ctx.lineWidth = 1;
-      const gridSize = 100;
+      const gridSize = 120;
       for (let x = 0; x <= width; x += gridSize) {
         ctx.beginPath();
         ctx.moveTo(x, 0);
@@ -153,7 +150,7 @@ export function AuroraBackground() {
 
     const animate = () => {
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = '#F8FAFC';
+      ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, width, height);
 
       orbs.forEach(orb => { orb.update(); orb.draw(); });
@@ -168,9 +165,9 @@ export function AuroraBackground() {
           const dx = p.x - particles[j].x;
           const dy = p.y - particles[j].y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
+          if (dist < 150) {
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(37, 99, 235, ${0.1 * (1 - dist / 120)})`;
+            ctx.strokeStyle = `rgba(37, 99, 235, ${0.05 * (1 - dist / 150)})`;
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(particles[j].x, particles[j].y);
             ctx.stroke();
@@ -200,7 +197,7 @@ export function AuroraBackground() {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 z-0 bg-[#F8FAFC]"
+      className="fixed inset-0 z-0 bg-white"
       style={{ touchAction: 'none' }}
     />
   );

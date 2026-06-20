@@ -118,10 +118,10 @@ const programs = [
 
 export function Programs() {
   return (
-    <section id="programs" className="section-padding relative">
+    <section id="programs" className="section-padding relative bg-white">
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="text-center mb-32 space-y-8">
-          <Badge className="bg-primary/10 text-primary border-primary/20 px-8 py-2 rounded-none font-bold text-[10px] tracking-[0.5em] uppercase">
+          <Badge className="bg-primary/5 text-primary border-primary/10 px-8 py-2 rounded-none font-bold text-[10px] tracking-[0.5em] uppercase">
             Curated Curriculum
           </Badge>
           <h2 className="text-5xl md:text-7xl font-medium text-foreground font-serif leading-tight">
@@ -137,11 +137,11 @@ export function Programs() {
                 <div className="p-12 space-y-10 min-h-[450px] flex flex-col justify-between">
                   <div className="space-y-8">
                     <div className="flex justify-between items-start">
-                      <Badge className="bg-slate-50 text-primary border-slate-200 font-bold uppercase tracking-[0.2em] text-[8px] px-4 py-2">
+                      <Badge className="bg-slate-50 text-primary border-slate-100 font-bold uppercase tracking-[0.2em] text-[8px] px-4 py-2">
                         {program.category}
                       </Badge>
                       <div className="flex items-center gap-2 text-[10px] font-bold text-secondary">
-                        <Star size={12} fill="#10B981" />
+                        <Star size={12} fill="currentColor" />
                         4.9
                       </div>
                     </div>
@@ -174,11 +174,11 @@ export function Programs() {
                           <ArrowRight size={14} className="group-hover/btn:translate-x-2 transition-transform" />
                         </Button>
                       </DialogTrigger>
-                      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white border-slate-200 p-12 text-foreground">
+                      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white border-slate-100 p-12 text-foreground">
                         <div className="space-y-16">
                           <DialogHeader>
                             <div className="mb-6">
-                              <Badge className="bg-primary/10 text-primary border-primary/20 uppercase tracking-[0.3em] text-[9px] px-4 py-1">
+                              <Badge className="bg-primary/5 text-primary border-primary/10 uppercase tracking-[0.3em] text-[9px] px-4 py-1">
                                 {program.category}
                               </Badge>
                             </div>
@@ -204,7 +204,7 @@ export function Programs() {
                               </ul>
                             </div>
                             
-                            <div className="bg-slate-50 p-12 space-y-10 border border-slate-200 h-fit">
+                            <div className="bg-slate-50 p-12 space-y-10 border border-slate-100 h-fit">
                               <h4 className="font-bold text-foreground uppercase tracking-[0.4em] text-[10px] flex items-center gap-4">
                                 <CheckCircle2 size={16} className="text-secondary" />
                                 Growth Outcomes

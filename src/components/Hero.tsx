@@ -9,14 +9,14 @@ export function Hero() {
     <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
       <div className="max-w-5xl w-full z-10 px-6 text-center">
         <div className="space-y-12 flex flex-col items-center">
-          <div className="inline-flex items-center gap-3 bg-white/50 backdrop-blur-md text-secondary border border-slate-200 px-8 py-3 rounded-full text-[10px] font-bold uppercase tracking-[0.5em] animate-in fade-in slide-in-from-bottom-4 duration-1000 shadow-sm">
+          <div className="inline-flex items-center gap-3 bg-white border border-slate-100 text-secondary px-8 py-3 rounded-full text-[10px] font-bold uppercase tracking-[0.5em] animate-in fade-in slide-in-from-bottom-4 duration-1000 shadow-sm">
             <Sparkles size={14} className="animate-pulse" />
             Empowering People. Transforming Performance.
           </div>
           
           <h1 className="text-6xl md:text-8xl lg:text-9xl font-medium leading-[1] tracking-tighter text-foreground font-serif animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300">
             Driving <br />
-            <span className="italic text-secondary neon-text-green">Business Growth.</span>
+            <span className="italic text-primary neon-text-blue">Business Growth.</span>
           </h1>
 
           <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl font-light leading-relaxed font-sans animate-in fade-in slide-in-from-bottom-12 duration-1000 delay-500">
@@ -37,7 +37,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="mt-32 grid grid-cols-2 md:grid-cols-4 gap-12 border-t border-slate-200 pt-20 animate-in fade-in duration-1000 delay-1000">
+        <div className="mt-32 grid grid-cols-2 md:grid-cols-4 gap-12 border-t border-slate-100 pt-20 animate-in fade-in duration-1000 delay-1000">
           {[
             { label: "Impact Partners", value: "500+" },
             { label: "Success Rate", value: "98%" },
