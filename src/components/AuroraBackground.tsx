@@ -20,11 +20,11 @@ export function AuroraBackground() {
     let scanlineY = 0;
 
     const colors = {
-      purple: 'rgba(147, 51, 234, 0.3)',
-      cyan: 'rgba(6, 182, 212, 0.3)',
-      teal: 'rgba(20, 184, 166, 0.3)',
-      orange: 'rgba(249, 115, 22, 0.2)',
-      rose: 'rgba(244, 63, 94, 0.2)',
+      blue: 'rgba(37, 99, 235, 0.15)',
+      green: 'rgba(16, 185, 129, 0.15)',
+      teal: 'rgba(20, 184, 166, 0.15)',
+      softBlue: 'rgba(147, 197, 253, 0.1)',
+      softGreen: 'rgba(167, 243, 208, 0.1)',
     };
 
     class Particle {
@@ -57,7 +57,7 @@ export function AuroraBackground() {
         if (!ctx) return;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+        ctx.fillStyle = 'rgba(37, 99, 235, 0.2)';
         ctx.fill();
       }
     }
@@ -76,16 +76,6 @@ export function AuroraBackground() {
         this.angle += this.speed;
         this.x += Math.cos(this.angle) * 0.6;
         this.y += Math.sin(this.angle) * 0.6;
-
-        if (mouseRef.current.active) {
-          const dx = this.x - mouseRef.current.x;
-          const dy = this.y - mouseRef.current.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 400) {
-            const scale = 1 + (400 - dist) / 800;
-            this.r = (Math.random() * 250 + 200) * scale;
-          }
-        }
       }
       draw() {
         if (!ctx) return;
@@ -93,7 +83,7 @@ export function AuroraBackground() {
         grad.addColorStop(0, this.color);
         grad.addColorStop(1, 'transparent');
         ctx.fillStyle = grad;
-        ctx.globalCompositeOperation = 'screen';
+        ctx.globalCompositeOperation = 'multiply';
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
         ctx.fill();
@@ -112,8 +102,6 @@ export function AuroraBackground() {
       }
       update() {
         this.angle += this.rotSpeed;
-        this.x += Math.cos(this.angle) * 0.3;
-        this.y += Math.sin(this.angle) * 0.3;
       }
       draw() {
         if (!ctx) return;
@@ -122,10 +110,10 @@ export function AuroraBackground() {
         ctx.rotate(this.angle);
         const grad = ctx.createLinearGradient(-this.length / 2, 0, this.length / 2, 0);
         grad.addColorStop(0, 'transparent');
-        grad.addColorStop(0.5, 'rgba(79, 70, 229, 0.1)');
+        grad.addColorStop(0.5, 'rgba(16, 185, 129, 0.05)');
         grad.addColorStop(1, 'transparent');
         ctx.fillStyle = grad;
-        ctx.fillRect(-this.length / 2, -1, this.length, 2);
+        ctx.fillRect(-this.length / 2, -1, this.length, 1);
         ctx.restore();
       }
     }
@@ -135,81 +123,41 @@ export function AuroraBackground() {
       height = canvas.height = window.innerHeight;
       particles = Array.from({ length: 90 }, () => new Particle());
       orbs = [
-        new Orb(colors.purple),
-        new Orb(colors.cyan),
+        new Orb(colors.blue),
+        new Orb(colors.green),
         new Orb(colors.teal),
-        new Orb(colors.orange),
-        new Orb(colors.rose)
+        new Orb(colors.softBlue),
+        new Orb(colors.softGreen)
       ];
       lightStreaks = Array.from({ length: 18 }, () => new LightStreak());
     };
 
     const drawGrid = () => {
       if (!ctx) return;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.03)';
       ctx.lineWidth = 1;
       const gridSize = 100;
-      const mouseX = mouseRef.current.x;
-      const mouseY = mouseRef.current.y;
-
       for (let x = 0; x <= width; x += gridSize) {
         ctx.beginPath();
-        for (let y = 0; y <= height; y += 15) {
-          let dx = x;
-          let dy = y;
-          if (mouseRef.current.active) {
-            const dist = Math.sqrt((x - mouseX) ** 2 + (y - mouseY) ** 2);
-            if (dist < 250) {
-              const force = (250 - dist) / 250;
-              dx += (mouseX - x) * force * 0.3;
-              dy += (mouseY - y) * force * 0.3;
-            }
-          }
-          if (y === 0) ctx.moveTo(dx, dy);
-          else ctx.lineTo(dx, dy);
-        }
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
         ctx.stroke();
       }
-
       for (let y = 0; y <= height; y += gridSize) {
         ctx.beginPath();
-        for (let x = 0; x <= width; x += 15) {
-          let dx = x;
-          let dy = y;
-          if (mouseRef.current.active) {
-            const dist = Math.sqrt((x - mouseX) ** 2 + (y - mouseY) ** 2);
-            if (dist < 250) {
-              const force = (250 - dist) / 250;
-              dx += (mouseX - x) * force * 0.3;
-              dy += (mouseY - y) * force * 0.3;
-            }
-          }
-          if (x === 0) ctx.moveTo(dx, dy);
-          else ctx.lineTo(dx, dy);
-        }
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
         ctx.stroke();
       }
-    };
-
-    const drawScanline = () => {
-      if (!ctx) return;
-      scanlineY = (scanlineY + 2) % height;
-      const grad = ctx.createLinearGradient(0, scanlineY - 150, 0, scanlineY + 150);
-      grad.addColorStop(0, 'transparent');
-      grad.addColorStop(0.5, 'rgba(255, 255, 255, 0.05)');
-      grad.addColorStop(1, 'transparent');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, scanlineY - 150, width, 300);
     };
 
     const animate = () => {
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = '#0A0F1E';
+      ctx.fillStyle = '#F8FAFC';
       ctx.fillRect(0, 0, width, height);
 
       orbs.forEach(orb => { orb.update(); orb.draw(); });
       drawGrid();
-      drawScanline();
       
       lightStreaks.forEach(streak => { streak.update(); streak.draw(); });
 
@@ -222,7 +170,7 @@ export function AuroraBackground() {
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < 120) {
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(255, 255, 255, ${0.15 * (1 - dist / 120)})`;
+            ctx.strokeStyle = `rgba(37, 99, 235, ${0.1 * (1 - dist / 120)})`;
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(particles[j].x, particles[j].y);
             ctx.stroke();
@@ -237,11 +185,7 @@ export function AuroraBackground() {
     const handleMouseMove = (e: MouseEvent) => {
       mouseRef.current = { x: e.clientX, y: e.clientY, active: true };
     };
-    const handleMouseLeave = () => {
-      mouseRef.current.active = false;
-    };
     window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mouseleave', handleMouseLeave);
 
     init();
     animate();
@@ -250,14 +194,13 @@ export function AuroraBackground() {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener('resize', init);
       window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseleave', handleMouseLeave);
     };
   }, []);
 
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 z-0 bg-[#0A0F1E]"
+      className="fixed inset-0 z-0 bg-[#F8FAFC]"
       style={{ touchAction: 'none' }}
     />
   );

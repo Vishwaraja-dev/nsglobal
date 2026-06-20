@@ -23,7 +23,6 @@ export default function Home() {
   const [showContent, setShowContent] = useState(false);
 
   useEffect(() => {
-    // Reveal content after splash logic completes
     const timer = setTimeout(() => {
       setShowContent(true);
     }, 2800);
@@ -40,12 +39,12 @@ export default function Home() {
   const Logo = ({ className = "" }: { className?: string }) => (
     <div className={`flex items-center gap-0 group cursor-pointer ${className}`}>
       <div className="relative">
-        <span className="text-primary font-black text-4xl tracking-tighter transition-all duration-500 group-hover:tracking-normal group-hover:text-white">NS</span>
+        <span className="text-primary font-black text-4xl tracking-tighter transition-all duration-500 group-hover:tracking-normal group-hover:text-primary/80">NS</span>
         <svg className="absolute -bottom-1 -left-1 w-[120%] h-4 overflow-visible" viewBox="0 0 100 20">
           <path 
             d="M 5 15 Q 50 25 95 15" 
             fill="none" 
-            stroke="#D4AF37" 
+            stroke="#10B981" 
             strokeWidth="3" 
             strokeLinecap="round"
             className="animate-[logo-path_2s_ease-in-out_infinite]"
@@ -53,8 +52,8 @@ export default function Home() {
         </svg>
       </div>
       <div className="ml-4 flex flex-col -space-y-1">
-        <span className="font-serif italic font-medium text-white tracking-[0.25em] text-xl">GLOBAL</span>
-        <span className="text-[7px] text-white/30 font-bold uppercase tracking-[0.5em] font-sans">Learning Solutions</span>
+        <span className="font-serif italic font-medium text-foreground tracking-[0.25em] text-xl">GLOBAL</span>
+        <span className="text-[7px] text-muted-foreground font-bold uppercase tracking-[0.5em] font-sans">Learning Solutions</span>
       </div>
     </div>
   );
@@ -65,21 +64,21 @@ export default function Home() {
       <main className={`relative min-h-screen transition-all duration-1000 ${showContent ? 'opacity-100' : 'opacity-0'}`}>
         <AuroraBackground />
         
-        <nav className="glass-nav py-4">
+        <nav className="glass-nav">
           <div className="max-w-7xl mx-auto flex items-center justify-between">
             <a href="#home">
               <Logo />
             </a>
             
-            <div className="hidden lg:flex items-center gap-12 text-[10px] font-bold uppercase tracking-[0.4em] text-white/50">
+            <div className="hidden lg:flex items-center gap-12 text-[10px] font-bold uppercase tracking-[0.4em] text-muted-foreground">
               {navLinks.map((link) => (
                 <a 
                   key={link.name} 
                   href={link.href} 
-                  className="hover:text-[#D4AF37] transition-all relative group/link"
+                  className="hover:text-primary transition-all relative group/link"
                 >
                   {link.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-[#D4AF37] group-hover/link:w-full transition-all duration-500" />
+                  <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-secondary group-hover/link:w-full transition-all duration-500" />
                 </a>
               ))}
             </div>
@@ -87,11 +86,11 @@ export default function Home() {
             <div className="flex items-center gap-4">
               <Sheet>
                 <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon" className="lg:hidden text-white/70 hover:text-white">
+                  <Button variant="ghost" size="icon" className="lg:hidden text-muted-foreground hover:text-primary">
                     <Menu />
                   </Button>
                 </SheetTrigger>
-                <SheetContent side="right" className="bg-[#0A0F1E] border-l-white/5 text-white">
+                <SheetContent side="right" className="bg-white border-l-slate-200">
                   <SheetHeader>
                     <SheetTitle className="text-left">
                       <Logo className="scale-75 origin-left" />
@@ -102,7 +101,7 @@ export default function Home() {
                       <a 
                         key={link.name} 
                         href={link.href} 
-                        className="text-2xl font-serif italic text-white/50 hover:text-[#D4AF37] transition-all"
+                        className="text-2xl font-serif italic text-muted-foreground hover:text-primary transition-all"
                       >
                         {link.name}
                       </a>
@@ -142,7 +141,7 @@ export default function Home() {
       <style jsx global>{`
         @keyframes logo-path {
           0%, 100% { stroke-dasharray: 100, 0; stroke-dashoffset: 0; opacity: 0.8; }
-          50% { stroke-dasharray: 50, 50; stroke-dashoffset: 25; opacity: 1; stroke: #4F46E5; }
+          50% { stroke-dasharray: 50, 50; stroke-dashoffset: 25; opacity: 1; stroke: #2563EB; }
         }
       `}</style>
     </>

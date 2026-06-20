@@ -56,13 +56,13 @@ export function WhyChooseUs() {
             <Badge className="bg-primary/10 text-primary border-primary/20 px-8 py-2 rounded-none font-bold text-[10px] tracking-[0.5em] uppercase">
               The Advantage
             </Badge>
-            <h2 className="text-5xl md:text-7xl font-medium text-white font-serif leading-tight">
+            <h2 className="text-5xl md:text-7xl font-medium text-foreground font-serif leading-tight">
               Why Partner with <br />
-              <span className="italic text-[#D4AF37]">NS Global?</span>
+              <span className="italic text-secondary">NS Global?</span>
             </h2>
           </div>
           <div className="lg:col-span-6">
-            <p className="text-white/40 text-xl font-light leading-relaxed font-sans max-w-xl italic border-l-2 border-[#D4AF37] pl-8">
+            <p className="text-muted-foreground text-xl font-light leading-relaxed font-sans max-w-xl italic border-l-2 border-primary pl-8">
               We partner with organizations to build future-ready professionals and high-performing teams through world-class development solutions.
             </p>
           </div>
@@ -70,15 +70,15 @@ export function WhyChooseUs() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {usps.map((usp, idx) => (
-            <div key={idx} className="space-y-10 group p-10 bg-white/5 border border-white/5 hover:border-[#D4AF37]/30 transition-all duration-700">
-              <div className="w-16 h-16 bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all duration-500 rounded-none shadow-sm">
+            <div key={idx} className="space-y-10 group p-10 bg-white border border-slate-100 hover:border-secondary transition-all duration-700 shadow-sm">
+              <div className="w-16 h-16 bg-primary/5 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all duration-500 rounded-none">
                 {usp.icon}
               </div>
               <div className="space-y-6">
-                <h3 className="text-2xl font-serif text-white group-hover:text-[#D4AF37] transition-colors">
+                <h3 className="text-2xl font-serif text-foreground group-hover:text-primary transition-colors">
                   {usp.title}
                 </h3>
-                <p className="text-white/40 text-[14px] font-light leading-relaxed">
+                <p className="text-muted-foreground text-[14px] font-light leading-relaxed">
                   {usp.desc}
                 </p>
               </div>

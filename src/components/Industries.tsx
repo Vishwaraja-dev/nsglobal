@@ -27,25 +27,25 @@ export function Industries() {
     <section id="industries" className="section-padding">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-32 space-y-8">
-          <Badge className="bg-white/5 text-white/40 border-white/10 px-8 py-2 rounded-none font-bold text-[10px] tracking-[0.5em] uppercase">
+          <Badge className="bg-slate-100 text-muted-foreground border-slate-200 px-8 py-2 rounded-none font-bold text-[10px] tracking-[0.5em] uppercase">
             Global Sectors
           </Badge>
-          <h2 className="text-5xl md:text-7xl font-medium text-white font-serif leading-tight">
+          <h2 className="text-5xl md:text-7xl font-medium text-foreground font-serif leading-tight">
             Trusted by Leaders <br />
-            <span className="italic text-[#D4AF37]">Across Every Domain</span>
+            <span className="italic text-primary">Across Every Domain</span>
           </h2>
         </div>
         
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-px bg-white/5 border border-white/5">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-px bg-slate-200 border border-slate-200 shadow-sm">
           {industries.map((ind, idx) => (
             <div 
               key={idx} 
-              className="bg-transparent p-14 flex flex-col items-center text-center hover:bg-white/5 transition-all duration-500 cursor-default group"
+              className="bg-white p-14 flex flex-col items-center text-center hover:bg-slate-50 transition-all duration-500 cursor-default group"
             >
-              <div className="w-16 h-16 text-white/20 flex items-center justify-center mb-10 group-hover:text-primary group-hover:scale-110 transition-all duration-700">
+              <div className="w-16 h-16 text-muted-foreground/30 flex items-center justify-center mb-10 group-hover:text-primary group-hover:scale-110 transition-all duration-700">
                 {ind.icon}
               </div>
-              <span className="text-[10px] font-bold text-white/30 uppercase tracking-[0.3em] group-hover:text-white transition-colors leading-tight">
+              <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.3em] group-hover:text-primary transition-colors leading-tight">
                 {ind.name}
               </span>
             </div>
