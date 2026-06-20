@@ -17,6 +17,7 @@ export function AuroraBackground() {
     let particles: Particle[] = [];
     let orbs: Orb[] = [];
     let lightStreaks: LightStreak[] = [];
+    let isMobile = false;
 
     const colors = {
       blue: 'rgba(37, 99, 235, 0.04)',
@@ -66,7 +67,7 @@ export function AuroraBackground() {
       constructor(color: string) {
         this.x = Math.random() * width;
         this.y = Math.random() * height;
-        this.r = Math.random() * 300 + 250;
+        this.r = Math.random() * (isMobile ? 200 : 300) + (isMobile ? 150 : 250);
         this.color = color;
         this.angle = Math.random() * Math.PI * 2;
         this.speed = 0.0005 + Math.random() * 0.0005;
@@ -93,7 +94,7 @@ export function AuroraBackground() {
       constructor() {
         this.x = Math.random() * width;
         this.y = Math.random() * height;
-        this.length = Math.random() * 500 + 300;
+        this.length = Math.random() * (isMobile ? 300 : 500) + (isMobile ? 150 : 300);
         this.angle = Math.random() * Math.PI * 2;
         this.rotSpeed = (Math.random() - 0.5) * 0.002;
       }
@@ -118,7 +119,12 @@ export function AuroraBackground() {
     const init = () => {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-      particles = Array.from({ length: 90 }, () => new Particle());
+      isMobile = width < 768;
+      
+      const particleCount = isMobile ? 40 : 90;
+      const streakCount = isMobile ? 10 : 18;
+
+      particles = Array.from({ length: particleCount }, () => new Particle());
       orbs = [
         new Orb(colors.blue),
         new Orb(colors.green),
@@ -126,14 +132,14 @@ export function AuroraBackground() {
         new Orb(colors.softBlue),
         new Orb(colors.softGreen)
       ];
-      lightStreaks = Array.from({ length: 18 }, () => new LightStreak());
+      lightStreaks = Array.from({ length: streakCount }, () => new LightStreak());
     };
 
     const drawGrid = () => {
       if (!ctx) return;
       ctx.strokeStyle = 'rgba(37, 99, 235, 0.015)';
       ctx.lineWidth = 1;
-      const gridSize = 120;
+      const gridSize = isMobile ? 60 : 120;
       for (let x = 0; x <= width; x += gridSize) {
         ctx.beginPath();
         ctx.moveTo(x, 0);
@@ -161,16 +167,19 @@ export function AuroraBackground() {
       particles.forEach((p, i) => {
         p.update();
         p.draw();
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = p.x - particles[j].x;
-          const dy = p.y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 150) {
-            ctx.beginPath();
-            ctx.strokeStyle = `rgba(37, 99, 235, ${0.05 * (1 - dist / 150)})`;
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.stroke();
+        // Skip connections on mobile for performance
+        if (!isMobile) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = p.x - particles[j].x;
+            const dy = p.y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 150) {
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(37, 99, 235, ${0.05 * (1 - dist / 150)})`;
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.stroke();
+            }
           }
         }
       });
@@ -182,7 +191,13 @@ export function AuroraBackground() {
     const handleMouseMove = (e: MouseEvent) => {
       mouseRef.current = { x: e.clientX, y: e.clientY, active: true };
     };
+    const handleTouchMove = (e: TouchEvent) => {
+      if (e.touches.length > 0) {
+        mouseRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, active: true };
+      }
+    };
     window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('touchmove', handleTouchMove);
 
     init();
     animate();
@@ -191,6 +206,7 @@ export function AuroraBackground() {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener('resize', init);
       window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('touchmove', handleTouchMove);
     };
   }, []);
 

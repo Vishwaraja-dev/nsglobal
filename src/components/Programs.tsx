@@ -120,32 +120,32 @@ export function Programs() {
   return (
     <section id="programs" className="section-padding relative">
       <div className="max-w-7xl mx-auto relative z-10">
-        <div className="text-center mb-32 space-y-8">
-          <Badge className="bg-primary/5 text-primary border-primary/10 px-8 py-2 rounded-none font-bold text-[10px] tracking-[0.5em] uppercase">
+        <div className="text-center mb-16 md:mb-32 space-y-6 md:space-y-8">
+          <Badge className="bg-primary/5 text-primary border-primary/10 px-6 py-1.5 md:px-8 md:py-2 rounded-none font-bold text-[8px] md:text-[10px] tracking-[0.4em] md:tracking-[0.5em] uppercase">
             Curated Curriculum
           </Badge>
-          <h2 className="text-5xl md:text-7xl font-medium text-foreground font-serif leading-tight">
-            Transforming Talent into <br />
+          <h2 className="text-3xl md:text-7xl font-medium text-foreground font-serif leading-tight">
+            Transforming Talent into <br className="hidden md:block" />
             <span className="italic text-secondary neon-text-green">Performance Excellence</span>
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10">
           {programs.map((program, idx) => {
             return (
               <div key={idx} className="luxury-card group">
-                {/* Corner Light Streaks */}
-                <div className="absolute inset-0 pointer-events-none overflow-hidden">
+                {/* Corner Light Streaks - Hidden on mobile for performance and clarity */}
+                <div className="hidden md:block absolute inset-0 pointer-events-none overflow-hidden">
                   <div className="absolute top-0 left-0 w-32 h-[1px] bg-gradient-to-r from-transparent via-primary/40 to-transparent -translate-x-full animate-corner-move-top" />
                   <div className="absolute top-0 right-0 h-32 w-[1px] bg-gradient-to-b from-transparent via-secondary/40 to-transparent -translate-y-full animate-corner-move-right" />
                   <div className="absolute bottom-0 right-0 w-32 h-[1px] bg-gradient-to-r from-transparent via-primary/40 to-transparent translate-x-full animate-corner-move-bottom" />
                   <div className="absolute bottom-0 left-0 h-32 w-[1px] bg-gradient-to-b from-transparent via-secondary/40 to-transparent translate-y-full animate-corner-move-left" />
                 </div>
 
-                <div className="p-12 space-y-10 min-h-[450px] flex flex-col justify-between relative z-10">
-                  <div className="space-y-8">
+                <div className="p-8 md:p-12 space-y-8 md:space-y-10 min-h-[350px] md:min-h-[450px] flex flex-col justify-between relative z-10">
+                  <div className="space-y-6 md:space-y-8">
                     <div className="flex justify-between items-start">
-                      <Badge className="bg-slate-50 text-primary border-slate-100 font-bold uppercase tracking-[0.2em] text-[8px] px-4 py-2">
+                      <Badge className="bg-slate-50 text-primary border-slate-100 font-bold uppercase tracking-[0.2em] text-[8px] px-3 py-1.5 md:px-4 md:py-2">
                         {program.category}
                       </Badge>
                       <div className="flex items-center gap-2 text-[10px] font-bold text-secondary">
@@ -154,17 +154,17 @@ export function Programs() {
                       </div>
                     </div>
 
-                    <h3 className="text-3xl font-serif text-foreground group-hover:text-primary transition-colors leading-tight italic">
+                    <h3 className="text-2xl md:text-3xl font-serif text-foreground group-hover:text-primary transition-colors leading-tight italic">
                       {program.title}
                     </h3>
                     
-                    <p className="text-base text-muted-foreground font-light leading-relaxed line-clamp-3">
+                    <p className="text-sm md:text-base text-muted-foreground font-light leading-relaxed line-clamp-3">
                       {program.overview}
                     </p>
                   </div>
 
-                  <div className="space-y-8">
-                    <div className="flex items-center gap-8 text-[9px] font-bold text-muted-foreground uppercase tracking-[0.3em]">
+                  <div className="space-y-6 md:space-y-8">
+                    <div className="flex items-center gap-6 md:gap-8 text-[9px] font-bold text-muted-foreground uppercase tracking-[0.2em] md:tracking-[0.3em]">
                       <span className="flex items-center gap-2">
                         <Users size={12} />
                         {program.learners}
@@ -177,50 +177,50 @@ export function Programs() {
 
                     <Dialog>
                       <DialogTrigger asChild>
-                        <Button variant="link" className="p-0 text-muted-foreground hover:text-primary transition-all font-bold uppercase tracking-[0.4em] text-[9px] flex items-center gap-4 group/btn">
+                        <Button variant="link" className="p-0 text-muted-foreground hover:text-primary transition-all font-bold uppercase tracking-[0.3em] md:tracking-[0.4em] text-[9px] flex items-center gap-3 md:gap-4 group/btn">
                           Explore Architecture
                           <ArrowRight size={14} className="group-hover/btn:translate-x-2 transition-transform" />
                         </Button>
                       </DialogTrigger>
-                      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white border-slate-100 p-12 text-foreground">
-                        <div className="space-y-16">
+                      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white border-slate-100 p-6 md:p-12 text-foreground w-[95vw] md:w-full">
+                        <div className="space-y-10 md:space-y-16">
                           <DialogHeader>
-                            <div className="mb-6">
-                              <Badge className="bg-primary/5 text-primary border-primary/10 uppercase tracking-[0.3em] text-[9px] px-4 py-1">
+                            <div className="mb-4">
+                              <Badge className="bg-primary/5 text-primary border-primary/10 uppercase tracking-[0.3em] text-[8px] md:text-[9px] px-3 py-1 md:px-4 md:py-1">
                                 {program.category}
                               </Badge>
                             </div>
-                            <DialogTitle className="text-6xl font-serif text-foreground leading-tight italic">{program.title}</DialogTitle>
-                            <DialogDescription className="text-xl font-light text-muted-foreground pt-10 leading-relaxed font-serif italic border-l-2 border-secondary pl-8">
+                            <DialogTitle className="text-3xl md:text-6xl font-serif text-foreground leading-tight italic">{program.title}</DialogTitle>
+                            <DialogDescription className="text-base md:text-xl font-light text-muted-foreground pt-6 md:pt-10 leading-relaxed font-serif italic border-l-2 border-secondary pl-6 md:pl-8 text-left">
                               {program.overview}
                             </DialogDescription>
                           </DialogHeader>
                           
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
-                            <div className="space-y-10">
-                              <h4 className="font-bold text-primary flex items-center gap-4 uppercase tracking-[0.4em] text-[10px]">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16">
+                            <div className="space-y-8 md:space-y-10">
+                              <h4 className="font-bold text-primary flex items-center gap-3 md:gap-4 uppercase tracking-[0.4em] text-[9px] md:text-[10px]">
                                 <BookOpen size={16} />
                                 Learning Blueprint
                               </h4>
-                              <ul className="space-y-6">
+                              <ul className="space-y-4 md:space-y-6">
                                 {program.keyLearning.map((item, i) => (
-                                  <li key={i} className="flex items-start gap-4 text-sm text-muted-foreground font-light group/item">
-                                    <span className="text-primary mt-1 text-xs font-bold">0{i + 1}</span>
+                                  <li key={i} className="flex items-start gap-3 md:gap-4 text-xs md:text-sm text-muted-foreground font-light group/item">
+                                    <span className="text-primary mt-1 text-[10px] md:text-xs font-bold shrink-0">0{i + 1}</span>
                                     {item}
                                   </li>
                                 ))}
                               </ul>
                             </div>
                             
-                            <div className="bg-slate-50 p-12 space-y-10 border border-slate-100 h-fit">
-                              <h4 className="font-bold text-foreground uppercase tracking-[0.4em] text-[10px] flex items-center gap-4">
+                            <div className="bg-slate-50 p-8 md:p-12 space-y-8 md:space-y-10 border border-slate-100 h-fit">
+                              <h4 className="font-bold text-foreground uppercase tracking-[0.4em] text-[9px] md:text-[10px] flex items-center gap-3 md:gap-4">
                                 <CheckCircle2 size={16} className="text-secondary" />
                                 Growth Outcomes
                               </h4>
-                              <ul className="space-y-6">
+                              <ul className="space-y-4 md:space-y-6">
                                 {program.outcomes.map((item, i) => (
-                                  <li key={i} className="flex items-start gap-4 text-sm font-medium text-secondary italic font-serif">
-                                    <span className="text-primary">/</span>
+                                  <li key={i} className="flex items-start gap-3 md:gap-4 text-xs md:text-sm font-medium text-secondary italic font-serif">
+                                    <span className="text-primary shrink-0">/</span>
                                     {item}
                                   </li>
                                 ))}
