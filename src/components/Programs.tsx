@@ -13,15 +13,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import imagesData from '@/app/lib/placeholder-images.json';
-
-const getImageUrl = (id: string) => {
-  const image = imagesData.placeholderImages.find(img => img.id === id);
-  return {
-    url: image?.imageUrl || "https://placehold.co/800x600?text=NS+Global",
-    hint: image?.imageHint || "corporate training"
-  };
-};
 
 const programs = [
   { 
@@ -142,97 +133,87 @@ export function Programs() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           {programs.map((program, idx) => {
-            const imageData = getImageUrl(program.id);
             return (
               <div key={idx} className="luxury-card group">
-                <div className="relative h-[320px] w-full overflow-hidden">
-                  <img 
-                    src={imageData.url} 
-                    alt={program.title} 
-                    data-ai-hint={imageData.hint}
-                    className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 grayscale-[0.5] group-hover:grayscale-0"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F1E] to-transparent opacity-80" />
-                  <Badge className="absolute top-6 right-6 bg-white/10 backdrop-blur-md text-white border-white/20 font-bold uppercase tracking-[0.2em] text-[9px] px-3 py-1">
-                    {program.category}
-                  </Badge>
-                </div>
-                
-                <div className="p-10 space-y-8">
-                  <div className="flex items-center gap-6 text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">
-                    <span className="flex items-center gap-2">
-                      <Star size={12} className="text-[#D4AF37] fill-[#D4AF37]" />
-                      4.9
-                    </span>
-                    <span className="flex items-center gap-2">
-                      <Users size={12} />
-                      {program.learners}
-                    </span>
-                    <span className="flex items-center gap-2">
-                      <Clock size={12} />
-                      {program.duration}
-                    </span>
+                <div className="p-12 space-y-10 min-h-[450px] flex flex-col justify-between">
+                  <div className="space-y-8">
+                    <div className="flex justify-between items-start">
+                      <Badge className="bg-white/5 backdrop-blur-md text-white border-white/10 font-bold uppercase tracking-[0.2em] text-[8px] px-4 py-2">
+                        {program.category}
+                      </Badge>
+                      <div className="flex items-center gap-2 text-[10px] font-bold text-[#D4AF37]">
+                        <Star size={12} fill="#D4AF37" />
+                        4.9
+                      </div>
+                    </div>
+
+                    <h3 className="text-3xl font-serif text-white group-hover:text-[#D4AF37] transition-colors leading-tight italic">
+                      {program.title}
+                    </h3>
+                    
+                    <p className="text-base text-white/30 font-light leading-relaxed line-clamp-3">
+                      {program.overview}
+                    </p>
                   </div>
 
-                  <h3 className="text-2xl font-serif text-white group-hover:text-[#D4AF37] transition-colors leading-snug">
-                    {program.title}
-                  </h3>
-                  
-                  <p className="text-sm text-white/40 font-light leading-relaxed line-clamp-2">
-                    {program.overview}
-                  </p>
+                  <div className="space-y-8">
+                    <div className="flex items-center gap-8 text-[9px] font-bold text-white/20 uppercase tracking-[0.3em]">
+                      <span className="flex items-center gap-2">
+                        <Users size={12} />
+                        {program.learners}
+                      </span>
+                      <span className="flex items-center gap-2">
+                        <Clock size={12} />
+                        {program.duration}
+                      </span>
+                    </div>
 
-                  <Dialog>
-                    <DialogTrigger asChild>
-                      <Button variant="link" className="p-0 text-white/60 hover:text-white transition-all font-bold uppercase tracking-[0.3em] text-[10px] flex items-center gap-4 group/btn">
-                        Explore Curriculum
-                        <ArrowRight size={14} className="group-hover/btn:translate-x-2 transition-transform" />
-                      </Button>
-                    </DialogTrigger>
-                    <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-[#0A0F1E] border-white/10 p-0 text-white">
-                      <div className="grid grid-cols-1 md:grid-cols-2">
-                        <div className="relative h-full hidden md:block">
-                          <img 
-                            src={imageData.url} 
-                            data-ai-hint={imageData.hint}
-                            className="h-full w-full object-cover grayscale-[0.5]" 
-                            alt={program.title} 
-                          />
-                          <div className="absolute inset-0 bg-[#0A0F1E]/60" />
-                        </div>
-                        <div className="p-12 space-y-12">
+                    <Dialog>
+                      <DialogTrigger asChild>
+                        <Button variant="link" className="p-0 text-white/50 hover:text-white transition-all font-bold uppercase tracking-[0.4em] text-[9px] flex items-center gap-4 group/btn">
+                          Explore Architecture
+                          <ArrowRight size={14} className="group-hover/btn:translate-x-2 transition-transform" />
+                        </Button>
+                      </DialogTrigger>
+                      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-[#0A0F1E] border-white/10 p-12 text-white">
+                        <div className="space-y-16">
                           <DialogHeader>
-                            <DialogTitle className="text-4xl font-serif text-white leading-tight">{program.title}</DialogTitle>
-                            <DialogDescription className="text-lg font-light text-white/50 pt-6 leading-relaxed italic font-serif">
+                            <div className="mb-6">
+                              <Badge className="bg-[#D4AF37]/10 text-[#D4AF37] border-[#D4AF37]/20 uppercase tracking-[0.3em] text-[9px] px-4 py-1">
+                                {program.category}
+                              </Badge>
+                            </div>
+                            <DialogTitle className="text-6xl font-serif text-white leading-tight italic">{program.title}</DialogTitle>
+                            <DialogDescription className="text-xl font-light text-white/40 pt-10 leading-relaxed font-serif italic border-l-2 border-[#D4AF37] pl-8">
                               {program.overview}
                             </DialogDescription>
                           </DialogHeader>
                           
-                          <div className="space-y-12">
-                            <div>
-                              <h4 className="font-bold text-[#D4AF37] mb-8 flex items-center gap-3 uppercase tracking-[0.3em] text-[10px]">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
+                            <div className="space-y-10">
+                              <h4 className="font-bold text-[#D4AF37] flex items-center gap-4 uppercase tracking-[0.4em] text-[10px]">
                                 <BookOpen size={16} />
-                                Syllabus Architecture
+                                Learning Blueprint
                               </h4>
-                              <ul className="grid grid-cols-1 gap-5">
+                              <ul className="space-y-6">
                                 {program.keyLearning.map((item, i) => (
-                                  <li key={i} className="flex items-start gap-4 text-sm text-white/40 font-light group/item">
-                                    <div className="mt-2 w-1.5 h-1.5 rounded-full bg-primary/40 group-hover/item:bg-primary transition-colors" />
+                                  <li key={i} className="flex items-start gap-4 text-sm text-white/30 font-light group/item">
+                                    <span className="text-primary mt-1 text-xs">0{i + 1}</span>
                                     {item}
                                   </li>
                                 ))}
                               </ul>
                             </div>
                             
-                            <div className="bg-white/5 p-10 space-y-8 border border-white/5">
-                              <h4 className="font-bold text-[#D4AF37] uppercase tracking-[0.3em] text-[10px] flex items-center gap-3">
-                                <CheckCircle2 size={16} />
-                                Measurable Impact
+                            <div className="bg-white/5 p-12 space-y-10 border border-white/5 h-fit">
+                              <h4 className="font-bold text-white uppercase tracking-[0.4em] text-[10px] flex items-center gap-4">
+                                <CheckCircle2 size={16} className="text-primary" />
+                                Growth Outcomes
                               </h4>
-                              <ul className="space-y-4">
+                              <ul className="space-y-6">
                                 {program.outcomes.map((item, i) => (
-                                  <li key={i} className="flex items-start gap-3 text-sm font-medium text-white/70 italic font-serif">
-                                    <span className="text-[#4F46E5]">→</span>
+                                  <li key={i} className="flex items-start gap-4 text-sm font-medium text-[#D4AF37] italic font-serif">
+                                    <span className="text-white/20">/</span>
                                     {item}
                                   </li>
                                 ))}
@@ -240,9 +221,9 @@ export function Programs() {
                             </div>
                           </div>
                         </div>
-                      </div>
-                    </DialogContent>
-                  </Dialog>
+                      </DialogContent>
+                    </Dialog>
+                  </div>
                 </div>
               </div>
             );
