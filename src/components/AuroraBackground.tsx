@@ -19,11 +19,11 @@ export function AuroraBackground() {
     let lightStreaks: LightStreak[] = [];
 
     const colors = {
-      blue: 'rgba(37, 99, 235, 0.08)',
-      green: 'rgba(16, 185, 129, 0.08)',
-      teal: 'rgba(20, 184, 166, 0.08)',
-      softBlue: 'rgba(147, 197, 253, 0.05)',
-      softGreen: 'rgba(167, 243, 208, 0.05)',
+      blue: 'rgba(37, 99, 235, 0.04)',
+      green: 'rgba(16, 185, 129, 0.04)',
+      teal: 'rgba(20, 184, 166, 0.04)',
+      softBlue: 'rgba(147, 197, 253, 0.03)',
+      softGreen: 'rgba(167, 243, 208, 0.03)',
     };
 
     class Particle {
@@ -107,7 +107,7 @@ export function AuroraBackground() {
         ctx.rotate(this.angle);
         const grad = ctx.createLinearGradient(-this.length / 2, 0, this.length / 2, 0);
         grad.addColorStop(0, 'transparent');
-        grad.addColorStop(0.5, 'rgba(16, 185, 129, 0.03)');
+        grad.addColorStop(0.5, 'rgba(16, 185, 129, 0.02)');
         grad.addColorStop(1, 'transparent');
         ctx.fillStyle = grad;
         ctx.fillRect(-this.length / 2, -1, this.length, 1);
@@ -131,7 +131,7 @@ export function AuroraBackground() {
 
     const drawGrid = () => {
       if (!ctx) return;
-      ctx.strokeStyle = 'rgba(37, 99, 235, 0.02)';
+      ctx.strokeStyle = 'rgba(37, 99, 235, 0.015)';
       ctx.lineWidth = 1;
       const gridSize = 120;
       for (let x = 0; x <= width; x += gridSize) {
@@ -150,7 +150,7 @@ export function AuroraBackground() {
 
     const animate = () => {
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = '#FFFFFF';
+      ctx.fillStyle = '#F3F4F6'; /* Match soft grey background */
       ctx.fillRect(0, 0, width, height);
 
       orbs.forEach(orb => { orb.update(); orb.draw(); });
@@ -197,7 +197,7 @@ export function AuroraBackground() {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 z-0 bg-white"
+      className="fixed inset-0 z-0 bg-[#F3F4F6]"
       style={{ touchAction: 'none' }}
     />
   );
