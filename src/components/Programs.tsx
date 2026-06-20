@@ -119,22 +119,21 @@ const programs = [
 export function Programs() {
   return (
     <section id="programs" className="section-padding relative">
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="text-center mb-16 md:mb-32 space-y-6 md:space-y-8">
-          <Badge className="bg-primary/5 text-primary border-primary/10 px-6 py-1.5 md:px-8 md:py-2 rounded-none font-bold text-[8px] md:text-[10px] tracking-[0.4em] md:tracking-[0.5em] uppercase">
+      <div className="max-w-7xl mx-auto relative z-10 px-4 md:px-6">
+        <div className="text-center mb-12 md:mb-32 space-y-4 md:space-y-8">
+          <Badge className="bg-primary/5 text-primary border-primary/10 px-4 py-1 md:px-8 md:py-2 rounded-none font-bold text-[7px] md:text-[10px] tracking-[0.4em] md:tracking-[0.5em] uppercase">
             Curated Curriculum
           </Badge>
-          <h2 className="text-3xl md:text-7xl font-medium text-foreground font-serif leading-tight">
+          <h2 className="text-2xl md:text-7xl font-medium text-foreground font-serif leading-tight">
             Transforming Talent into <br className="hidden md:block" />
             <span className="italic text-secondary neon-text-green">Performance Excellence</span>
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-10">
           {programs.map((program, idx) => {
             return (
               <div key={idx} className="luxury-card group">
-                {/* Corner Light Streaks - Hidden on mobile for performance and clarity */}
                 <div className="hidden md:block absolute inset-0 pointer-events-none overflow-hidden">
                   <div className="absolute top-0 left-0 w-32 h-[1px] bg-gradient-to-r from-transparent via-primary/40 to-transparent -translate-x-full animate-corner-move-top" />
                   <div className="absolute top-0 right-0 h-32 w-[1px] bg-gradient-to-b from-transparent via-secondary/40 to-transparent -translate-y-full animate-corner-move-right" />
@@ -142,44 +141,44 @@ export function Programs() {
                   <div className="absolute bottom-0 left-0 h-32 w-[1px] bg-gradient-to-b from-transparent via-secondary/40 to-transparent translate-y-full animate-corner-move-left" />
                 </div>
 
-                <div className="p-8 md:p-12 space-y-8 md:space-y-10 min-h-[350px] md:min-h-[450px] flex flex-col justify-between relative z-10">
-                  <div className="space-y-6 md:space-y-8">
+                <div className="p-4 md:p-12 space-y-4 md:space-y-10 min-h-[220px] md:min-h-[450px] flex flex-col justify-between relative z-10">
+                  <div className="space-y-3 md:space-y-8">
                     <div className="flex justify-between items-start">
-                      <Badge className="bg-slate-50 text-primary border-slate-100 font-bold uppercase tracking-[0.2em] text-[8px] px-3 py-1.5 md:px-4 md:py-2">
-                        {program.category}
+                      <Badge className="bg-slate-50 text-primary border-slate-100 font-bold uppercase tracking-[0.1em] md:tracking-[0.2em] text-[6px] md:text-[8px] px-1.5 py-0.5 md:px-4 md:py-2">
+                        {program.category.split(' ')[0]}
                       </Badge>
-                      <div className="flex items-center gap-2 text-[10px] font-bold text-secondary">
-                        <Star size={12} fill="currentColor" />
+                      <div className="flex items-center gap-1 text-[7px] md:text-[10px] font-bold text-secondary">
+                        <Star size={8} className="md:size-3" fill="currentColor" />
                         4.9
                       </div>
                     </div>
 
-                    <h3 className="text-2xl md:text-3xl font-serif text-foreground group-hover:text-primary transition-colors leading-tight italic">
+                    <h3 className="text-sm md:text-3xl font-serif text-foreground group-hover:text-primary transition-colors leading-tight italic line-clamp-2 md:line-clamp-none">
                       {program.title}
                     </h3>
                     
-                    <p className="text-sm md:text-base text-muted-foreground font-light leading-relaxed line-clamp-3">
+                    <p className="hidden md:block text-sm md:text-base text-muted-foreground font-light leading-relaxed line-clamp-3">
                       {program.overview}
                     </p>
                   </div>
 
-                  <div className="space-y-6 md:space-y-8">
-                    <div className="flex items-center gap-6 md:gap-8 text-[9px] font-bold text-muted-foreground uppercase tracking-[0.2em] md:tracking-[0.3em]">
-                      <span className="flex items-center gap-2">
-                        <Users size={12} />
+                  <div className="space-y-3 md:space-y-8">
+                    <div className="flex items-center gap-3 md:gap-8 text-[6px] md:text-[9px] font-bold text-muted-foreground uppercase tracking-[0.1em] md:tracking-[0.3em]">
+                      <span className="flex items-center gap-1 md:gap-2">
+                        <Users size={8} className="md:size-3" />
                         {program.learners}
                       </span>
-                      <span className="flex items-center gap-2">
-                        <Clock size={12} />
-                        {program.duration}
+                      <span className="flex items-center gap-1 md:gap-2">
+                        <Clock size={8} className="md:size-3" />
+                        {program.duration.split(' ')[0]}W
                       </span>
                     </div>
 
                     <Dialog>
                       <DialogTrigger asChild>
-                        <Button variant="link" className="p-0 text-muted-foreground hover:text-primary transition-all font-bold uppercase tracking-[0.3em] md:tracking-[0.4em] text-[9px] flex items-center gap-3 md:gap-4 group/btn">
-                          Explore Architecture
-                          <ArrowRight size={14} className="group-hover/btn:translate-x-2 transition-transform" />
+                        <Button variant="link" className="p-0 h-auto text-muted-foreground hover:text-primary transition-all font-bold uppercase tracking-[0.2em] md:tracking-[0.4em] text-[7px] md:text-[9px] flex items-center gap-1 md:gap-4 group/btn">
+                          Explore
+                          <ArrowRight size={10} className="md:size-4 group-hover/btn:translate-x-1 md:group-hover/btn:translate-x-2 transition-transform" />
                         </Button>
                       </DialogTrigger>
                       <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white border-slate-100 p-6 md:p-12 text-foreground w-[95vw] md:w-full">
@@ -190,36 +189,36 @@ export function Programs() {
                                 {program.category}
                               </Badge>
                             </div>
-                            <DialogTitle className="text-3xl md:text-6xl font-serif text-foreground leading-tight italic">{program.title}</DialogTitle>
-                            <DialogDescription className="text-base md:text-xl font-light text-muted-foreground pt-6 md:pt-10 leading-relaxed font-serif italic border-l-2 border-secondary pl-6 md:pl-8 text-left">
+                            <DialogTitle className="text-2xl md:text-6xl font-serif text-foreground leading-tight italic">{program.title}</DialogTitle>
+                            <DialogDescription className="text-sm md:text-xl font-light text-muted-foreground pt-4 md:pt-10 leading-relaxed font-serif italic border-l-2 border-secondary pl-4 md:pl-8 text-left">
                               {program.overview}
                             </DialogDescription>
                           </DialogHeader>
                           
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16">
-                            <div className="space-y-8 md:space-y-10">
-                              <h4 className="font-bold text-primary flex items-center gap-3 md:gap-4 uppercase tracking-[0.4em] text-[9px] md:text-[10px]">
-                                <BookOpen size={16} />
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16">
+                            <div className="space-y-6 md:space-y-10">
+                              <h4 className="font-bold text-primary flex items-center gap-2 md:gap-4 uppercase tracking-[0.4em] text-[8px] md:text-[10px]">
+                                <BookOpen size={14} className="md:size-4" />
                                 Learning Blueprint
                               </h4>
-                              <ul className="space-y-4 md:space-y-6">
+                              <ul className="space-y-3 md:space-y-6">
                                 {program.keyLearning.map((item, i) => (
-                                  <li key={i} className="flex items-start gap-3 md:gap-4 text-xs md:text-sm text-muted-foreground font-light group/item">
-                                    <span className="text-primary mt-1 text-[10px] md:text-xs font-bold shrink-0">0{i + 1}</span>
+                                  <li key={i} className="flex items-start gap-2 md:gap-4 text-[10px] md:text-sm text-muted-foreground font-light">
+                                    <span className="text-primary mt-1 text-[8px] md:text-xs font-bold shrink-0">0{i + 1}</span>
                                     {item}
                                   </li>
                                 ))}
                               </ul>
                             </div>
                             
-                            <div className="bg-slate-50 p-8 md:p-12 space-y-8 md:space-y-10 border border-slate-100 h-fit">
-                              <h4 className="font-bold text-foreground uppercase tracking-[0.4em] text-[9px] md:text-[10px] flex items-center gap-3 md:gap-4">
-                                <CheckCircle2 size={16} className="text-secondary" />
+                            <div className="bg-slate-50 p-6 md:p-12 space-y-6 md:space-y-10 border border-slate-100 h-fit">
+                              <h4 className="font-bold text-foreground uppercase tracking-[0.4em] text-[8px] md:text-[10px] flex items-center gap-2 md:gap-4">
+                                <CheckCircle2 size={14} className="text-secondary md:size-4" />
                                 Growth Outcomes
                               </h4>
-                              <ul className="space-y-4 md:space-y-6">
+                              <ul className="space-y-3 md:space-y-6">
                                 {program.outcomes.map((item, i) => (
-                                  <li key={i} className="flex items-start gap-3 md:gap-4 text-xs md:text-sm font-medium text-secondary italic font-serif">
+                                  <li key={i} className="flex items-start gap-2 md:gap-4 text-[10px] md:text-sm font-medium text-secondary italic font-serif">
                                     <span className="text-primary shrink-0">/</span>
                                     {item}
                                   </li>
