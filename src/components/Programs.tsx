@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Badge } from '@/components/ui/badge';
-import { CheckCircle2, Star, Users, Clock, ArrowRight, BookOpen } from 'lucide-react';
+import { Star, Users, Clock, ArrowRight, BookOpen, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -118,45 +118,35 @@ const programs = [
 
 export function Programs() {
   return (
-    <section id="programs" className="section-padding">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20 items-end">
-          <div className="lg:col-span-8">
-            <Badge variant="outline" className="text-[#D4AF37] border-[#D4AF37]/30 bg-[#D4AF37]/5 mb-6 rounded-none font-bold px-4 py-1 uppercase tracking-[0.4em] text-[10px]">
-              The Portfolio
-            </Badge>
-            <h2 className="text-5xl md:text-6xl font-medium text-[#111827] mb-8 font-serif leading-tight">
-              Transforming Talent into <br />
-              <span className="italic text-[#D4AF37]">Performance Excellence</span>
-            </h2>
-            <p className="text-gray-500 text-xl font-light max-w-2xl leading-relaxed font-sans">
-              Our curated programs are designed for organizations that demand the highest standards of professional development.
-            </p>
-          </div>
-          <div className="lg:col-span-4 lg:text-right">
-            <Button variant="outline" className="border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-white font-bold rounded-full px-10 h-14 transition-all uppercase tracking-widest text-[11px]">
-              Download The Catalog
-            </Button>
-          </div>
+    <section id="programs" className="section-padding relative">
+      <div className="max-w-7xl mx-auto relative z-10">
+        <div className="text-center mb-32 space-y-8">
+          <Badge className="bg-[#D4AF37]/10 text-[#D4AF37] border-[#D4AF37]/20 px-8 py-2 rounded-none font-bold text-[10px] tracking-[0.5em] uppercase">
+            Curated Curriculum
+          </Badge>
+          <h2 className="text-5xl md:text-7xl font-medium text-white font-serif leading-tight">
+            Transforming Talent into <br />
+            <span className="italic text-[#D4AF37]">Performance Excellence</span>
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           {programs.map((program, idx) => (
-            <div key={idx} className="luxury-card group bg-white border border-[#F9F6F1]">
-              <div className="relative h-[300px] w-full overflow-hidden">
+            <div key={idx} className="luxury-card group">
+              <div className="relative h-[320px] w-full overflow-hidden">
                 <img 
                   src={program.image} 
                   alt={program.title} 
-                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 grayscale-[0.3] group-hover:grayscale-0"
+                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 grayscale-[0.5] group-hover:grayscale-0"
                 />
-                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-all duration-500" />
-                <Badge className="absolute top-6 left-6 bg-white/90 text-[#111827] backdrop-blur shadow-xl border-none font-bold uppercase tracking-[0.2em] text-[9px] px-3 py-1">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F1E] to-transparent opacity-80" />
+                <Badge className="absolute top-6 right-6 bg-white/10 backdrop-blur-md text-white border-white/20 font-bold uppercase tracking-[0.2em] text-[9px] px-3 py-1">
                   {program.category}
                 </Badge>
               </div>
               
-              <div className="p-10">
-                <div className="flex items-center gap-6 text-[10px] font-bold text-gray-400 mb-6 uppercase tracking-widest">
+              <div className="p-10 space-y-8">
+                <div className="flex items-center gap-6 text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">
                   <span className="flex items-center gap-2">
                     <Star size={12} className="text-[#D4AF37] fill-[#D4AF37]" />
                     4.9
@@ -171,60 +161,60 @@ export function Programs() {
                   </span>
                 </div>
 
-                <h3 className="text-2xl font-medium text-[#111827] mb-5 font-serif group-hover:text-[#4F46E5] transition-colors leading-snug">
+                <h3 className="text-2xl font-serif text-white group-hover:text-[#D4AF37] transition-colors leading-snug">
                   {program.title}
                 </h3>
                 
-                <p className="text-sm text-gray-400 font-light leading-relaxed mb-10 line-clamp-3">
+                <p className="text-sm text-white/40 font-light leading-relaxed line-clamp-2">
                   {program.overview}
                 </p>
 
                 <Dialog>
                   <DialogTrigger asChild>
-                    <Button variant="link" className="p-0 text-[#111827] hover:text-[#4F46E5] transition-all font-bold uppercase tracking-[0.2em] text-[11px] flex items-center gap-4 group/btn">
+                    <Button variant="link" className="p-0 text-white/60 hover:text-white transition-all font-bold uppercase tracking-[0.3em] text-[10px] flex items-center gap-4 group/btn">
                       Explore Curriculum
-                      <ArrowRight size={16} className="group-hover/btn:translate-x-2 transition-transform" />
+                      <ArrowRight size={14} className="group-hover/btn:translate-x-2 transition-transform" />
                     </Button>
                   </DialogTrigger>
-                  <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white rounded-none border-none p-0">
+                  <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-[#0A0F1E] border-white/10 p-0 text-white">
                     <div className="grid grid-cols-1 md:grid-cols-2">
                       <div className="relative h-full hidden md:block">
-                        <img src={program.image} className="h-full object-cover" alt="" />
-                        <div className="absolute inset-0 bg-[#0A0F1E]/40" />
+                        <img src={program.image} className="h-full object-cover grayscale-[0.5]" alt="" />
+                        <div className="absolute inset-0 bg-[#0A0F1E]/60" />
                       </div>
-                      <div className="p-12 space-y-10">
+                      <div className="p-12 space-y-12">
                         <DialogHeader>
-                          <DialogTitle className="text-4xl font-serif text-[#111827] leading-tight">{program.title}</DialogTitle>
-                          <DialogDescription className="text-lg font-light text-gray-500 pt-4 leading-relaxed italic font-serif">
+                          <DialogTitle className="text-4xl font-serif text-white leading-tight">{program.title}</DialogTitle>
+                          <DialogDescription className="text-lg font-light text-white/50 pt-6 leading-relaxed italic font-serif">
                             {program.overview}
                           </DialogDescription>
                         </DialogHeader>
                         
-                        <div className="space-y-10">
+                        <div className="space-y-12">
                           <div>
-                            <h4 className="font-bold text-[#111827] mb-6 flex items-center gap-3 uppercase tracking-widest text-[11px]">
-                              <BookOpen className="text-[#D4AF37]" size={16} />
-                              Curriculum Modules
+                            <h4 className="font-bold text-[#D4AF37] mb-8 flex items-center gap-3 uppercase tracking-[0.3em] text-[10px]">
+                              <BookOpen size={16} />
+                              Syllabus Architecture
                             </h4>
-                            <ul className="grid grid-cols-1 gap-4">
+                            <ul className="grid grid-cols-1 gap-5">
                               {program.keyLearning.map((item, i) => (
-                                <li key={i} className="flex items-start gap-4 text-sm text-gray-500 font-light group">
-                                  <div className="mt-1.5 w-1 h-1 bg-[#D4AF37] transition-all group-hover:w-4" />
+                                <li key={i} className="flex items-start gap-4 text-sm text-white/40 font-light group/item">
+                                  <div className="mt-2 w-1.5 h-1.5 rounded-full bg-primary/40 group-hover/item:bg-primary transition-colors" />
                                   {item}
                                 </li>
                               ))}
                             </ul>
                           </div>
                           
-                          <div className="bg-[#F9F6F1] p-10 space-y-6">
-                            <h4 className="font-bold text-[#D4AF37] uppercase tracking-widest text-[11px] flex items-center gap-3">
+                          <div className="bg-white/5 p-10 space-y-8 border border-white/5">
+                            <h4 className="font-bold text-[#D4AF37] uppercase tracking-[0.3em] text-[10px] flex items-center gap-3">
                               <CheckCircle2 size={16} />
-                              Learning Outcomes
+                              Measurable Impact
                             </h4>
                             <ul className="space-y-4">
                               {program.outcomes.map((item, i) => (
-                                <li key={i} className="flex items-start gap-3 text-sm font-medium text-[#111827] italic font-serif">
-                                  <span className="text-[#4F46E5]">●</span>
+                                <li key={i} className="flex items-start gap-3 text-sm font-medium text-white/70 italic font-serif">
+                                  <span className="text-[#4F46E5]">→</span>
                                   {item}
                                 </li>
                               ))}

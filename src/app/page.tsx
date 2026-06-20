@@ -29,21 +29,24 @@ export default function Home() {
 
   return (
     <main className="relative min-h-screen">
+      <AuroraBackground />
+      
       <nav className="glass-nav">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <a href="#home" className="flex items-center gap-2 group">
-            <span className="text-[#4F46E5] font-black text-2xl tracking-tighter transition-transform group-hover:scale-110">NS</span>
-            <span className="font-serif italic font-medium text-[#111827] tracking-wider text-xl">GLOBAL</span>
+            <span className="text-primary font-black text-3xl tracking-tighter transition-transform group-hover:scale-110">NS</span>
+            <span className="font-serif italic font-medium text-white tracking-widest text-xl">GLOBAL</span>
           </a>
           
-          <div className="hidden lg:flex items-center gap-10 text-[13px] font-bold uppercase tracking-[0.2em] text-[#111827]/60">
+          <div className="hidden lg:flex items-center gap-12 text-[10px] font-bold uppercase tracking-[0.4em] text-white/50">
             {navLinks.map((link) => (
               <a 
                 key={link.name} 
                 href={link.href} 
-                className="hover:text-[#D4AF37] transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[1px] after:bg-[#D4AF37] hover:after:w-full after:transition-all"
+                className="hover:text-[#D4AF37] transition-all relative group/link"
               >
                 {link.name}
+                <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-[#D4AF37] group-hover/link:w-full transition-all duration-500" />
               </a>
             ))}
           </div>
@@ -51,23 +54,23 @@ export default function Home() {
           <div className="flex items-center gap-4">
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="lg:hidden text-[#111827]">
+                <Button variant="ghost" size="icon" className="lg:hidden text-white/70 hover:text-white">
                   <Menu />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="bg-[#0A0F1E] border-l-white/10 text-white">
+              <SheetContent side="right" className="bg-[#0A0F1E] border-l-white/5 text-white">
                 <SheetHeader>
                   <SheetTitle className="text-left flex items-center gap-2">
-                    <span className="text-[#4F46E5] font-black text-2xl">NS</span>
-                    <span className="font-serif italic text-white tracking-wider text-xl">GLOBAL</span>
+                    <span className="text-primary font-black text-2xl">NS</span>
+                    <span className="font-serif italic text-white tracking-widest text-xl">GLOBAL</span>
                   </SheetTitle>
                 </SheetHeader>
-                <div className="flex flex-col gap-8 mt-16">
+                <div className="flex flex-col gap-8 mt-20">
                   {navLinks.map((link) => (
                     <a 
                       key={link.name} 
                       href={link.href} 
-                      className="text-2xl font-serif italic text-white/70 hover:text-[#D4AF37] transition-colors"
+                      className="text-2xl font-serif italic text-white/50 hover:text-[#D4AF37] transition-all"
                     >
                       {link.name}
                     </a>
@@ -79,27 +82,29 @@ export default function Home() {
         </div>
       </nav>
 
-      <div id="home">
+      <div id="home" className="relative z-10">
         <Hero />
       </div>
       
-      <div id="programs" className="bg-[#F9F6F1]">
+      <div id="programs" className="relative z-10">
         <Programs />
       </div>
 
-      <div id="ai-advisor" className="bg-[#0A0F1E] text-white">
+      <div id="ai-advisor" className="relative z-10">
         <AiNavigator />
       </div>
 
-      <div id="why-us" className="bg-white">
+      <div id="why-us" className="relative z-10">
         <WhyChooseUs />
       </div>
 
-      <div id="industries" className="bg-[#F9F6F1]">
+      <div id="industries" className="relative z-10">
         <Industries />
       </div>
 
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </main>
   );
 }

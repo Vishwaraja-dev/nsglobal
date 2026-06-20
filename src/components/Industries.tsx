@@ -24,31 +24,28 @@ const industries = [
 
 export function Industries() {
   return (
-    <section id="industries" className="section-padding bg-[#F9F6F1]">
+    <section id="industries" className="section-padding">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-32">
-          <Badge variant="outline" className="text-gray-400 border-gray-200 mb-8 font-bold px-6 py-2 rounded-none uppercase tracking-[0.5em] text-[10px]">
-            Sectors We Empower
+        <div className="text-center mb-32 space-y-8">
+          <Badge className="bg-white/5 text-white/40 border-white/10 px-8 py-2 rounded-none font-bold text-[10px] tracking-[0.5em] uppercase">
+            Global Sectors
           </Badge>
-          <h2 className="text-5xl md:text-7xl font-medium text-[#111827] mb-10 font-serif leading-tight">
+          <h2 className="text-5xl md:text-7xl font-medium text-white font-serif leading-tight">
             Trusted by Leaders <br />
             <span className="italic text-[#D4AF37]">Across Every Domain</span>
           </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto text-xl font-light font-sans italic">
-            Tailored excellence for global industries.
-          </p>
         </div>
         
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-px bg-gray-200 border border-gray-200">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-px bg-white/5 border border-white/5">
           {industries.map((ind, idx) => (
             <div 
               key={idx} 
-              className="bg-[#F9F6F1] p-12 flex flex-col items-center text-center hover:bg-white transition-all duration-500 cursor-default group"
+              className="bg-transparent p-14 flex flex-col items-center text-center hover:bg-white/5 transition-all duration-500 cursor-default group"
             >
-              <div className="w-16 h-16 text-gray-300 flex items-center justify-center mb-8 group-hover:text-[#4F46E5] group-hover:scale-110 transition-all duration-500">
+              <div className="w-16 h-16 text-white/20 flex items-center justify-center mb-10 group-hover:text-primary group-hover:scale-110 transition-all duration-700">
                 {ind.icon}
               </div>
-              <span className="text-[11px] font-bold text-gray-500 uppercase tracking-[0.3em] group-hover:text-[#111827] transition-colors leading-tight">
+              <span className="text-[10px] font-bold text-white/30 uppercase tracking-[0.3em] group-hover:text-white transition-colors leading-tight">
                 {ind.name}
               </span>
             </div>

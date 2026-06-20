@@ -2,25 +2,22 @@
 
 import React from 'react';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, PlayCircle, Sparkles } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import Image from 'next/image';
-import { AuroraBackground } from './AuroraBackground';
 
 export function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      <AuroraBackground />
-      
-      <div className="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-16 items-center z-10 px-6 pt-20">
-        <div className="lg:col-span-7 text-left space-y-10">
-          <div className="inline-flex items-center gap-3 bg-white/5 backdrop-blur-md text-[#D4AF37] border border-white/10 px-5 py-2 rounded-full text-[11px] font-bold uppercase tracking-[0.3em] animate-in fade-in slide-in-from-bottom-4 duration-1000">
+    <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+      <div className="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-16 items-center z-10 px-6">
+        <div className="lg:col-span-7 text-left space-y-12">
+          <div className="inline-flex items-center gap-3 bg-white/5 backdrop-blur-md text-[#D4AF37] border border-white/10 px-6 py-2 rounded-full text-[10px] font-bold uppercase tracking-[0.4em] animate-in fade-in slide-in-from-bottom-4 duration-1000">
             <Sparkles size={14} className="animate-pulse" />
             Empowering People. Transforming Performance.
           </div>
           
-          <h1 className="text-6xl md:text-7xl lg:text-[5.5rem] font-medium leading-[1] tracking-tight text-white font-serif animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300">
+          <h1 className="text-6xl md:text-7xl lg:text-8xl font-medium leading-[1.05] tracking-tight text-white font-serif animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300">
             Driving <br />
-            <span className="italic text-[#D4AF37]">Business Growth.</span>
+            <span className="italic text-[#D4AF37] neon-text-gold">Business Growth.</span>
           </h1>
 
           <p className="text-xl text-white/60 max-w-2xl font-light leading-relaxed font-sans animate-in fade-in slide-in-from-bottom-12 duration-1000 delay-500">
@@ -34,31 +31,29 @@ export function Hero() {
                 <ArrowRight className="ml-3 h-5 w-5 group-hover:translate-x-2 transition-transform" />
               </a>
             </Button>
-            <Button variant="ghost" size="lg" className="h-16 px-6 text-white hover:text-[#D4AF37] hover:bg-transparent transition-all font-bold flex items-center gap-4 group">
-              <div className="w-14 h-14 rounded-full border border-white/20 flex items-center justify-center group-hover:border-[#D4AF37] group-hover:bg-[#D4AF37]/10 transition-all">
-                <PlayCircle className="h-7 w-7" />
-              </div>
-              Watch Success Stories
-            </Button>
+            <a href="#why-us" className="text-white/70 hover:text-[#D4AF37] transition-all font-bold uppercase tracking-[0.2em] text-[11px] group flex items-center gap-4">
+              Our Methodology
+              <div className="w-12 h-[1px] bg-white/20 group-hover:w-20 group-hover:bg-[#D4AF37] transition-all" />
+            </a>
           </div>
         </div>
 
         <div className="lg:col-span-5 relative animate-in fade-in zoom-in-95 duration-1000 delay-1000">
           <div className="relative z-10 rounded-2xl overflow-hidden shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)] border border-white/10 group">
             <Image 
-              src="https://picsum.photos/seed/nshero/800/1000" 
+              src="https://picsum.photos/seed/nsfuturistic/800/1000" 
               alt="Professional Excellence" 
               width={800} 
               height={1000} 
-              className="object-cover h-[600px] grayscale-[0.2] hover:grayscale-0 transition-all duration-1000"
-              data-ai-hint="luxury professional"
+              className="object-cover h-[650px] grayscale-[0.4] hover:grayscale-0 transition-all duration-1000"
+              data-ai-hint="futuristic education"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F1E] via-transparent to-transparent opacity-60" />
           </div>
           
-          <div className="absolute -bottom-10 -left-10 bg-white p-8 rounded-xl shadow-2xl border border-gray-100 hidden lg:block">
-            <p className="text-[#D4AF37] font-bold text-3xl font-serif">500+</p>
-            <p className="text-[#111827]/50 text-[10px] font-bold uppercase tracking-widest">Global Clients</p>
+          <div className="absolute -bottom-10 -left-10 bg-white/5 backdrop-blur-2xl p-10 rounded-xl border border-white/10 hidden lg:block animate-float shadow-2xl">
+            <p className="text-[#D4AF37] font-bold text-4xl font-serif">500+</p>
+            <p className="text-white/40 text-[9px] font-bold uppercase tracking-[0.3em] mt-2">Global Impact Partners</p>
           </div>
         </div>
       </div>

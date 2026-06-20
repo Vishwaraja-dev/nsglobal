@@ -53,33 +53,32 @@ export function WhyChooseUs() {
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-20 mb-32 items-center">
           <div className="lg:col-span-6 space-y-10">
-            <Badge className="bg-[#4F46E5]/10 text-[#4F46E5] mb-4 font-bold px-4 py-1 uppercase tracking-[0.4em] text-[10px] rounded-none">
+            <Badge className="bg-primary/10 text-primary border-primary/20 px-8 py-2 rounded-none font-bold text-[10px] tracking-[0.5em] uppercase">
               The Advantage
             </Badge>
-            <h2 className="text-5xl md:text-7xl font-medium text-[#111827] font-serif leading-[1.1]">
+            <h2 className="text-5xl md:text-7xl font-medium text-white font-serif leading-tight">
               Why Partner with <br />
               <span className="italic text-[#D4AF37]">NS Global?</span>
             </h2>
           </div>
           <div className="lg:col-span-6">
-            <p className="text-gray-500 text-xl font-light leading-relaxed font-sans max-w-xl">
-              We partner with organizations to build future-ready professionals and high-performing teams through world-class development solutions that bridge the gap between potential and performance.
+            <p className="text-white/40 text-xl font-light leading-relaxed font-sans max-w-xl italic border-l-2 border-[#D4AF37] pl-8">
+              We partner with organizations to build future-ready professionals and high-performing teams through world-class development solutions.
             </p>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {usps.map((usp, idx) => (
-            <div key={idx} className="space-y-8 group">
-              <div className="w-16 h-16 bg-[#F9F6F1] text-[#4F46E5] flex items-center justify-center group-hover:bg-[#4F46E5] group-hover:text-white transition-all duration-500 rounded-2xl shadow-sm">
+            <div key={idx} className="space-y-10 group p-10 bg-white/5 border border-white/5 hover:border-[#D4AF37]/30 transition-all duration-700">
+              <div className="w-16 h-16 bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all duration-500 rounded-none shadow-sm">
                 {usp.icon}
               </div>
-              <div className="space-y-4">
-                <h3 className="text-2xl font-serif text-[#111827] font-medium group-hover:text-[#D4AF37] transition-colors">
+              <div className="space-y-6">
+                <h3 className="text-2xl font-serif text-white group-hover:text-[#D4AF37] transition-colors">
                   {usp.title}
                 </h3>
-                <div className="w-8 h-[1px] bg-[#D4AF37]/30 group-hover:w-full transition-all duration-500" />
-                <p className="text-gray-400 text-[15px] font-light leading-relaxed">
+                <p className="text-white/40 text-[14px] font-light leading-relaxed">
                   {usp.desc}
                 </p>
               </div>
