@@ -31,7 +31,7 @@
   }
   
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground selection:bg-primary/20 selection:text-primary;
   }
 
   h1, h2, h3, .font-serif {
@@ -53,7 +53,7 @@
   }
 
   .glass-nav {
-    @apply fixed top-0 left-0 right-0 z-50 bg-white/40 backdrop-blur-2xl border-b border-white/30 px-6 py-4 transition-all duration-500;
+    @apply fixed top-0 left-0 right-0 z-50 bg-white/40 backdrop-blur-3xl border-b border-white/30 px-6 py-4 transition-all duration-500;
   }
 
   .shimmer-btn {
@@ -70,11 +70,11 @@
   }
 
   .neon-text-green {
-    text-shadow: 0 0 20px rgba(16, 185, 129, 0.1);
+    text-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
   }
 
   .neon-text-blue {
-    text-shadow: 0 0 20px rgba(37, 99, 235, 0.1);
+    text-shadow: 0 0 25px rgba(37, 99, 235, 0.2);
   }
 }
 
@@ -112,20 +112,20 @@
 }
 
 .animate-corner-move-top {
-  animation: corner-move-top 3s linear infinite;
+  animation: corner-move-top 3.5s linear infinite;
 }
 
 .animate-corner-move-right {
-  animation: corner-move-right 3s linear infinite;
-  animation-delay: 0.75s;
+  animation: corner-move-right 3.5s linear infinite;
+  animation-delay: 0.875s;
 }
 
 .animate-corner-move-bottom {
-  animation: corner-move-bottom 3s linear infinite;
-  animation-delay: 1.5s;
+  animation: corner-move-bottom 3.5s linear infinite;
+  animation-delay: 1.75s;
 }
 
 .animate-corner-move-left {
-  animation: corner-move-left 3s linear infinite;
-  animation-delay: 2.25s;
+  animation: corner-move-left 3.5s linear infinite;
+  animation-delay: 2.625s;
 }
